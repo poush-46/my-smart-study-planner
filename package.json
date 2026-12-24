@@ -1,0 +1,13 @@
+{
+  "name": "my-smart-study-planner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "My Smart Study Planner — Bihar Board Class 10 (Node server + single-page app)",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -6,6 +6,9 @@
 <title>My Smart Study Planner — Bihar Board Class 10</title>
 <meta name="description" content="A smart, professional study planner for Bihar Board Class 10: chapter tracker, study timetable, revision centre and analytics.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%234f46e5'/%3E%3Cpath d='M13 24l8 8 14-16' stroke='white' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;
  --bg:#f6f2ff; --card:#ffffff; --card2:#f2ecff; --line:#e4dbfc; --line2:#cbbcf5;
@@ -239,121 +242,228 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px 32px;color:var(--faint);fon
 @media(max-width:1350px){.auth-sub{display:none}#syncChip{max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 @media(max-width:640px){#syncChip{display:none}.auth-name{display:none}.auth-sub{display:block;max-width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tl-item{grid-template-columns:92px 14px 1fr}.tl-item .badge{display:none}}
 
-/* ===== BEAUTIFY LAYER — student-friendly makeover ===== */
-::selection{background:#e9d5ff;color:#4c1d95}
-html{scrollbar-color:#a855f7 #ede9fe}
-body.dark{scrollbar-color:#7c3aed #17102a}
-::-webkit-scrollbar{width:10px;height:10px}
-::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#8b5cf6,#ec4899);border-radius:99px;border:2px solid transparent;background-clip:padding-box}
-body{background:
- radial-gradient(1000px 480px at 88% -8%, rgba(168,85,247,.20), transparent 60%),
- radial-gradient(850px 460px at -8% 30%, rgba(124,58,237,.15), transparent 55%),
- radial-gradient(750px 420px at 55% 112%, rgba(236,72,153,.12), transparent 60%),
- var(--bg)}
-body.dark{background:
- radial-gradient(1000px 480px at 88% -8%, rgba(168,85,247,.22), transparent 60%),
- radial-gradient(850px 460px at -8% 30%, rgba(124,58,237,.18), transparent 55%),
- radial-gradient(750px 420px at 55% 112%, rgba(236,72,153,.14), transparent 60%),
- var(--bg)}
-.bg-decor{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.bg-decor i{position:absolute;font-style:normal;opacity:.13;line-height:1;animation:bFloat 9s ease-in-out infinite alternate;will-change:transform}
-.bg-decor i:nth-child(1){font-size:44px;top:12%;left:4%}
-.bg-decor i:nth-child(2){font-size:30px;top:8%;left:44%;animation-delay:-2s}
-.bg-decor i:nth-child(3){font-size:40px;top:16%;right:6%;animation-delay:-4s}
-.bg-decor i:nth-child(4){font-size:26px;top:38%;left:2%;animation-delay:-1s}
-.bg-decor i:nth-child(5){font-size:34px;top:55%;right:3%;animation-delay:-5s}
-.bg-decor i:nth-child(6){font-size:28px;top:72%;left:7%;animation-delay:-3s}
-.bg-decor i:nth-child(7){font-size:32px;top:84%;left:40%;animation-delay:-6s}
-.bg-decor i:nth-child(8){font-size:38px;top:66%;right:14%;animation-delay:-7s}
-@keyframes bFloat{from{transform:translateY(0) rotate(-5deg)}to{transform:translateY(-20px) rotate(7deg)}}
-main,footer{position:relative;z-index:1}
-header{background:rgba(255,255,255,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 4px 24px rgba(124,58,237,.10)}
-body.dark header{background:rgba(35,25,64,.80)}
-.brand-mark{position:relative;overflow:hidden}
-.brand-mark::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-130%);animation:bShine 4.6s ease-in-out infinite}
-@keyframes bShine{0%,55%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}
-.nav-btn{border-radius:999px;transition:transform .15s ease,background .15s ease,color .15s ease,box-shadow .15s ease}
-.nav-btn:hover{transform:translateY(-1px)}
-.nav-btn.active{background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;box-shadow:0 4px 14px rgba(124,58,237,.35)}
-body.dark .nav-btn.active{background:linear-gradient(135deg,#7c3aed,#c026d3);color:#fff}
-.panel{background:linear-gradient(160deg,rgba(255,255,255,.94),rgba(255,255,255,.80));border:1px solid rgba(203,188,245,.55);box-shadow:0 10px 30px rgba(124,58,237,.12),0 2px 8px rgba(42,33,64,.05);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:20px}
-.chapter-card,.stat-card,.cd-card{background:linear-gradient(160deg,rgba(255,255,255,.94),rgba(255,255,255,.82));border:1px solid rgba(203,188,245,.55);box-shadow:0 8px 24px rgba(124,58,237,.10),0 2px 6px rgba(42,33,64,.05);border-radius:18px}
-body.dark .panel{background:linear-gradient(160deg,rgba(56,40,98,.90),rgba(35,25,64,.84));border-color:rgba(167,139,250,.28)}
-body.dark .chapter-card,body.dark .stat-card,body.dark .cd-card{background:linear-gradient(160deg,rgba(56,40,98,.90),rgba(35,25,64,.84));border-color:rgba(167,139,250,.28)}
-.panel,.chapter-card{transition:transform .18s ease,box-shadow .18s ease}
-.panel:hover,.chapter-card:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(124,58,237,.18),0 4px 12px rgba(42,33,64,.07)}
-.dash-hero>.panel{position:relative;overflow:hidden}
-.dash-hero>.panel::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#7c3aed,#ec4899,#f59e0b,#22c55e);background-size:200% 100%;animation:bFlow 7s linear infinite}
-@keyframes bFlow{from{background-position:0% 0}to{background-position:200% 0}}
-h1{background:linear-gradient(90deg,#7c3aed,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
-body.dark h1{background:linear-gradient(90deg,#c4b5fd,#f9a8d4);-webkit-background-clip:text;background-clip:text}
-.hero-quote{margin:10px 0 12px;padding:11px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(124,58,237,.12),rgba(236,72,153,.12));border:1.5px dashed rgba(168,85,247,.5);font-weight:700;font-size:13.5px;line-height:1.55;color:var(--text)}
-body.dark .hero-quote{background:linear-gradient(135deg,rgba(167,139,250,.16),rgba(244,114,182,.12))}
-.cd-days{background:linear-gradient(135deg,#7c3aed,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}
-body.dark .cd-days{background:linear-gradient(135deg,#c4b5fd,#f9a8d4);-webkit-background-clip:text;background-clip:text}
-.btn{transition:transform .15s ease,box-shadow .15s ease,filter .15s ease}
-.btn.primary{background:linear-gradient(135deg,#7c3aed,#a855f7 55%,#ec4899);border:none;color:#fff;box-shadow:0 6px 16px rgba(124,58,237,.35)}
-.btn.primary:hover{filter:brightness(1.07);transform:translateY(-1px);box-shadow:0 10px 24px rgba(168,85,247,.42)}
-.btn:hover{transform:translateY(-1px)}
-.btn:active{transform:scale(.97)}
-.progress{border-radius:999px;background:linear-gradient(90deg,#ede9fe,#fae8ff);box-shadow:inset 0 1px 3px rgba(124,58,237,.15)}
-body.dark .progress{background:#2c1f52}
-.progress>i{background:linear-gradient(90deg,#7c3aed,#a855f7,#ec4899);border-radius:999px;position:relative;transition:width .7s cubic-bezier(.22,1,.36,1)}
-.progress>i::after{content:"";position:absolute;inset:0;border-radius:999px;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);background-size:220% 100%;animation:bShimmer 2.4s linear infinite}
-@keyframes bShimmer{from{background-position:190% 0}to{background-position:-70% 0}}
-.row-item{border-radius:16px;transition:background .15s ease,transform .15s ease,border-color .15s ease}
-.row-item:hover{background:var(--accent-soft);transform:translateX(3px)}
-.tl-item{border-radius:16px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
-.tl-item:hover{transform:translateX(4px);border-color:var(--line2);box-shadow:0 6px 18px rgba(124,58,237,.14)}
-.task-card{border-radius:18px}
-.badge{border-radius:999px;font-weight:750}
-input[type=checkbox]{accent-color:#9333ea;cursor:pointer}
-body.dark input[type=checkbox]{accent-color:#c084fc}
-.row-item[data-subject-open="Mathematics"]>span.flex::before{content:"🧮 "}
-.row-item[data-subject-open="Physics"]>span.flex::before{content:"⚡ "}
-.row-item[data-subject-open="Chemistry"]>span.flex::before{content:"🧪 "}
-.row-item[data-subject-open="Biology"]>span.flex::before{content:"🧬 "}
-.row-item[data-subject-open="History"]>span.flex::before{content:"📜 "}
-.row-item[data-subject-open="Political Science"]>span.flex::before{content:"🏛️ "}
-.row-item[data-subject-open="Economics"]>span.flex::before{content:"📈 "}
-.row-item[data-subject-open="Geography"]>span.flex::before{content:"🌍 "}
-.row-item[data-subject-open="Hindi"]>span.flex::before{content:"📖 "}
-.row-item[data-subject-open="Sanskrit"]>span.flex::before{content:"🕉️ "}
-.row-item[data-subject-open="Disaster Management"]>span.flex::before{content:"🛟 "}
-input,select,textarea{transition:border-color .15s ease,box-shadow .15s ease}
-input:focus,select:focus,textarea:focus{border-color:#a855f7;box-shadow:0 0 0 3px rgba(168,85,247,.22);outline:none}
-.modal-overlay.open{background:rgba(42,33,64,.48);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
-body.dark .modal-overlay.open{background:rgba(5,2,15,.66)}
-.modal-card{border-radius:22px;border:1px solid rgba(203,188,245,.7);box-shadow:0 30px 80px rgba(76,29,149,.35)}
-body.dark .modal-card{border-color:rgba(167,139,250,.35)}
-.toast{border-radius:16px;box-shadow:0 14px 34px rgba(124,58,237,.22)}
-@media (prefers-reduced-motion:reduce){.bg-decor i,.brand-mark::after,.progress>i::after,.dash-hero>.panel::before{animation:none!important}}
-body.reduced .bg-decor i,body.reduced .brand-mark::after,body.reduced .progress>i::after,body.reduced .dash-hero>.panel::before{animation:none!important}
-@media(max-width:640px){.bg-decor i{opacity:.09}.panel:hover,.chapter-card:hover{transform:none}}
-/* ===== END BEAUTIFY LAYER ===== */
-/* ===== REALTIME LAYER — live now / missed / up next ===== */
-.cur-task.live-now{outline:2px solid rgba(217,45,32,.55);box-shadow:0 0 0 4px rgba(217,45,32,.12),0 14px 34px rgba(217,45,32,.18)}
-.tl-item.tl-live{border:2px solid rgba(217,45,32,.65);background:linear-gradient(90deg,rgba(217,45,32,.09),var(--card) 55%);box-shadow:0 8px 22px rgba(217,45,32,.16)}
-.tl-item.tl-live .tl-dot{background:#d92d20;box-shadow:0 0 0 4px rgba(217,45,32,.2);animation:bPulse 1.2s ease-in-out infinite}
-@keyframes bPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
-.tl-item.tl-missed{opacity:.72}
-.tl-item.tl-missed .tl-title{text-decoration:line-through;text-decoration-color:rgba(180,83,9,.7)}
-.badge.live-badge{background:#d92d20;color:#fff}
-body.dark .badge.live-badge{background:#b91c1c}
-.badge.miss-badge{background:var(--amber-soft);color:var(--amber)}
-.badge.next-badge{background:var(--accent-soft);color:var(--accent)}
-@media (prefers-reduced-motion:reduce){.tl-item.tl-live .tl-dot{animation:none!important}}
-body.reduced .tl-item.tl-live .tl-dot{animation:none!important}
-/* ===== END REALTIME LAYER ===== */
+
+/* ===== HAND-DRAWN STUDY WORLD THEME (v2 upgrade) ===== */
+:root{color-scheme:light;
+ --bg:#fff9ee; --card:#fffdf8; --card2:#f7f0e2; --line:#3b2f2f; --line2:#7a675a;
+ --text:#332824; --muted:#6c5b52; --faint:#948073;
+ --accent:#e07a3d; --accent2:#f4a261; --accent-soft:#fff0dc;
+ --green:#2d8f66; --green-soft:#e1f6ec; --amber:#b86e0c; --amber-soft:#fff4d1;
+ --red:#cf4c4c; --red-soft:#ffecec; --teal:#2e7d9a;
+ --sky-soft:#e1f2ff; --lav-soft:#efe8ff; --peach-soft:#ffe9de;
+ --radius:20px; --shadow:4px 4px 0 rgba(59,47,47,.16);
+ --input:#fffdf8;
+ --paper-line:rgba(130,155,190,.16); --paper-margin:rgba(235,130,120,.22);
+ --ring-track:#efe5d4; --ring-run:#e98544; --ring-pause:#5a9ed1; --ring-done:#47a87c;
+ --font-display:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+ --font-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+body.dark{color-scheme:dark;
+ --bg:#1d1916; --card:#27221d; --card2:#312a24; --line:#8c7768; --line2:#6f5d50;
+ --text:#f6ece0; --muted:#cbb9a8; --faint:#a69281;
+ --accent:#f5a263; --accent2:#f7b983; --accent-soft:#3d2f22;
+ --green:#72cca3; --green-soft:#1e362c; --amber:#f3c458; --amber-soft:#3b3119;
+ --red:#ff8c8c; --red-soft:#3e2121;
+ --sky-soft:#1e303d; --lav-soft:#2d263d; --peach-soft:#3a271e;
+ --shadow:4px 4px 0 rgba(0,0,0,.45);
+ --input:#1f1a16;
+ --paper-line:rgba(255,226,185,.06); --paper-margin:rgba(235,130,120,.12);
+ --ring-track:#3d342c; --ring-run:#f5a263; --ring-pause:#7cb9e8; --ring-done:#72cca3;
+}
+::selection{background:#ffe08a;color:#332824}
+html{scrollbar-color:#e07a3d #f7f0e2}
+body.dark{scrollbar-color:#f5a263 #27221d}
+body{
+ font-family:var(--font-body);
+ background-color:var(--bg);
+ background-image:
+  linear-gradient(to right,transparent 40px,var(--paper-margin) 40px,var(--paper-margin) 42px,transparent 42px),
+  repeating-linear-gradient(to bottom,transparent 0,transparent 31px,var(--paper-line) 31px,var(--paper-line) 32px);
+ background-attachment:fixed;
+ color:var(--text);
+}
+@media(max-width:640px){
+ body{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,var(--paper-line) 31px,var(--paper-line) 32px)}
+}
+h1,h2,h3,.brand-name,.card-title,.stat-value,.cd-days,.timer-big,.ring-digits{
+ font-family:var(--font-display);
+ letter-spacing:.01em;
+}
+h1{color:var(--text);background:none;-webkit-text-fill-color:initial}
+body.dark h1{color:var(--text);background:none}
+.bg-decor{display:none!important}
+header{
+ background:color-mix(in srgb,var(--bg) 93%,transparent);
+ backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+ border-bottom:2px dashed color-mix(in srgb,var(--line) 42%,transparent);
+ box-shadow:none;
+}
+.brand-mark{
+ width:44px;height:44px;border-radius:14px;
+ background:var(--amber-soft);border:2px solid var(--line);
+ box-shadow:2px 2px 0 rgba(59,47,47,.18);
+ overflow:visible;color:var(--text);
+}
+.brand-mark::after{display:none}
+.nav-btn{
+ font-family:var(--font-display);font-size:13.5px;border-radius:999px;
+ border:2px solid transparent;padding:8px 14px;min-height:42px;
+}
+.nav-btn:hover{background:var(--card2);color:var(--text)}
+.nav-btn.active{
+ background:var(--amber-soft);color:var(--text);
+ border-color:var(--line);box-shadow:2px 2px 0 rgba(59,47,47,.16);
+}
+body.dark .nav-btn.active{background:var(--accent-soft);color:var(--text);border-color:var(--line)}
+.panel,.chapter-card,.stat-card,.cd-card{
+ background:var(--card);
+ border:2.5px solid var(--line);
+ border-radius:22px;
+ box-shadow:var(--shadow);
+ backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+body.dark .panel,body.dark .chapter-card,body.dark .stat-card,body.dark .cd-card{
+ background:var(--card);border-color:var(--line);
+}
+.dash-hero>.panel::before{display:none}
+.stat-card{background:var(--card)}
+.stat-card:nth-child(4n+1){background:var(--amber-soft)}
+.stat-card:nth-child(4n+2){background:var(--green-soft)}
+.stat-card:nth-child(4n+3){background:var(--sky-soft)}
+.stat-card:nth-child(4n+4){background:var(--lav-soft)}
+.cd-days,.cd-days.pink{background:none;-webkit-text-fill-color:initial;color:var(--accent)}
+.cd-days.pink{color:var(--green)}
+.hero-quote{
+ margin:10px 0 12px;padding:11px 14px;border-radius:14px;
+ background:var(--amber-soft);border:2px dashed color-mix(in srgb,var(--line) 45%,transparent);
+ font-weight:800;font-size:13.5px;color:var(--text);
+}
+.btn{
+ min-height:44px;border-radius:14px;border:2px solid var(--line);
+ background:var(--card);color:var(--text);font-family:var(--font-display);
+ box-shadow:2px 3px 0 rgba(59,47,47,.16);font-weight:600;
+}
+.btn:hover{transform:translateY(-1px);filter:brightness(.98)}
+.btn:active{transform:translate(1px,2px);box-shadow:1px 1px 0 rgba(59,47,47,.16)}
+.btn.primary{background:var(--accent2);border-color:var(--line);color:#2c1e15}
+.btn.primary:hover{background:var(--accent);color:#fffdf8}
+.btn.small{min-height:38px;padding:6px 12px;border-radius:12px}
+.btn.lg-btn{min-height:52px;padding:11px 22px;font-size:15.5px}
+.btn.warm-btn{background:#ffe08a;color:#2c1e15}
+.btn.mint-btn{background:#7fc8a9;color:#1d2e26}
+.btn.soft-btn{background:var(--card2);color:var(--text)}
+.btn.danger{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+.chip{border:2px solid var(--line);background:var(--card);box-shadow:2px 2px 0 rgba(59,47,47,.12)}
+.icon-btn{border:2px solid var(--line);background:var(--card);min-width:42px;min-height:42px;box-shadow:2px 2px 0 rgba(59,47,47,.14)}
+.progress{height:12px;border:2px solid var(--line);border-radius:999px;background:var(--card2);box-shadow:none}
+.progress>i{background:var(--green);border-radius:999px}
+.progress>i::after{display:none}
+.row-item{border:2px solid color-mix(in srgb,var(--line) 42%,transparent);border-radius:16px;background:var(--card2)}
+.row-item:hover{background:var(--accent-soft)}
+.task-card{border:2px solid var(--line);border-radius:16px;background:var(--card)}
+.tl-item{
+ display:grid;grid-template-columns:108px 40px 1fr auto;gap:10px;align-items:center;
+ border:2px solid var(--line);border-radius:16px;background:var(--card);
+ box-shadow:3px 3px 0 rgba(59,47,47,.12);padding:11px 13px;
+}
+.tl-item.tl-live,.tl-item.tl-active-smart{background:var(--amber-soft);border-width:3px;border-color:var(--line)}
+.tl-item.tl-missed{opacity:.78;border-style:dashed;background:var(--peach-soft)}
+.tl-item.tl-done{opacity:.68;background:var(--green-soft)}
+.tl-item .tl-dot{display:none}
+.tl-subj-icon{display:inline-grid;place-items:center;width:38px;height:38px;flex:none}
+.tl-time{font-family:var(--font-display);font-size:13px;color:var(--text);font-variant-numeric:tabular-nums}
+.tl-time small{display:block;font-family:var(--font-body);font-size:11px;color:var(--muted);font-weight:700}
+@media(max-width:640px){
+ .tl-item{grid-template-columns:40px 1fr auto;padding:10px}
+ .tl-item .tl-time{grid-column:1 / -1;display:flex;gap:8px;align-items:center}
+ .tl-item .badge{display:inline-flex}
+}
+.check-row{min-height:44px;display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--text)}
+.check-row input[type=checkbox]{width:22px;height:22px;accent-color:var(--green)}
+input[type=text],input[type=number],input[type=date],input[type=time],select,textarea{
+ border:2px solid var(--line);border-radius:12px;background:var(--input);min-height:42px;font-weight:700;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);outline:none}
+.warn-banner{border:2px solid var(--line);background:var(--amber-soft);border-radius:16px}
+.info-banner{border:2px solid var(--line);background:var(--sky-soft);border-radius:16px}
+.ok-banner{border:2px solid var(--line);background:var(--green-soft);border-radius:16px}
+.modal-overlay.open{background:rgba(38,28,22,.52);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.modal-card{border:3px solid var(--line);border-radius:24px;box-shadow:6px 6px 0 rgba(0,0,0,.22);background:var(--card)}
+.toast{border:2px solid var(--line);border-left:6px solid var(--accent);border-radius:16px;background:var(--card);box-shadow:4px 4px 0 rgba(59,47,47,.16);font-weight:700}
+
+/* Smart Study Timer Ring + Owl Buddy */
+.smart-hero{
+ position:relative;background:var(--card);border:2.5px solid var(--line);
+ border-radius:24px;padding:22px 18px;box-shadow:var(--shadow);
+}
+.smart-hero::before{
+ content:"";position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-1.5deg);
+ width:96px;height:20px;border-radius:4px;
+ background:rgba(255,224,138,.78);border:1.5px dashed rgba(59,47,47,.38);pointer-events:none;
+}
+.smart-hero.is-paused{background:var(--sky-soft)}
+.smart-hero.is-done{background:var(--green-soft)}
+.smart-hero-grid{display:grid;grid-template-columns:250px 1fr;gap:22px;align-items:center}
+@media(max-width:740px){.smart-hero-grid{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.ring-btn{
+ position:relative;width:236px;height:236px;border:none;background:transparent;padding:0;
+ border-radius:50%;cursor:pointer;display:grid;place-items:center;
+}
+.ring-btn:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.ring-svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring-bg{fill:var(--card2);stroke:var(--ring-track);stroke-width:15}
+.ring-fg{fill:none;stroke:var(--ring-run);stroke-width:15;stroke-linecap:round;transition:stroke-dashoffset .35s linear,stroke .2s ease}
+.smart-hero.is-paused .ring-fg{stroke:var(--ring-pause)}
+.smart-hero.is-done .ring-fg{stroke:var(--ring-done)}
+.ring-inner{
+ position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ padding:20px;pointer-events:none;
+}
+.owl-wrap{width:96px;height:90px;display:grid;place-items:center;margin-bottom:-4px}
+.ring-digits{font-size:24px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--text)}
+.ring-state{font-size:11.5px;font-weight:800;color:var(--muted);margin-top:2px}
+.smart-info{display:flex;flex-direction:column;gap:11px;width:100%}
+.smart-head{display:flex;align-items:center;gap:11px}
+@media(max-width:740px){.smart-head{justify-content:center;text-align:left}}
+.smart-title{font-family:var(--font-display);font-size:21px;line-height:1.2}
+.smart-meta{font-size:13px;color:var(--muted);font-weight:700}
+.smart-btn-grid{display:flex;flex-wrap:wrap;gap:9px}
+@media(max-width:740px){.smart-btn-grid{justify-content:center}}
+.pause-chip-bar{
+ display:flex;flex-wrap:wrap;align-items:center;gap:7px;
+ background:var(--card);border:2px dashed var(--line);border-radius:14px;padding:9px 12px;
+}
+.break-tip-bar{
+ display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;
+ background:var(--green-soft);border:2px dashed var(--green);border-radius:14px;padding:8px 12px;
+}
+.moved-box{
+ background:var(--amber-soft);border:2px solid var(--line);border-radius:16px;
+ padding:12px 14px;font-size:13px;font-weight:700;margin-top:12px;
+}
+.moved-box ul{margin:6px 0 0;padding-left:18px}
+
+/* Gentle Owl Animations — disabled cleanly under reduced motion */
+@keyframes owlReadBob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-3px) rotate(1.5deg)}}
+@keyframes owlSip{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px) scale(1.03)}}
+@keyframes owlSleep{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.95)}}
+@keyframes owlDance{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-7px) rotate(4deg)}}
+@media (prefers-reduced-motion:no-preference){
+ body:not(.reduced) .owl-mood-reading{animation:owlReadBob 3.2s ease-in-out infinite;transform-origin:center bottom}
+ body:not(.reduced) .owl-mood-drinking .owl-cup{animation:owlSip 2.3s ease-in-out infinite;transform-origin:center bottom}
+ body:not(.reduced) .owl-mood-sleeping{animation:owlSleep 3.8s ease-in-out infinite;transform-origin:center bottom}
+ body:not(.reduced) .owl-mood-dancing{animation:owlDance .65s ease-in-out infinite;transform-origin:center bottom}
+}
+@media(max-width:640px){.panel:hover,.chapter-card:hover{transform:none}}
+/* ===== END HAND-DRAWN STUDY WORLD THEME ===== */
+
 </style>
 </head>
 <body data-view="dashboard">
-<div class="bg-decor" aria-hidden="true"><i>📚</i><i>✨</i><i>🚀</i><i>⭐</i><i>🎯</i><i>💡</i><i>✏️</i><i>🏆</i></div>
 <header>
   <div class="hdr-in">
     <button class="brand" data-nav="dashboard" aria-label="Study Planner home">
-      <span class="brand-mark"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+      <span class="brand-mark" id="brandOwlIcon" aria-hidden="true"></span>
       <span><span class="brand-name">My Smart Study Planner</span><br><span class="brand-sub">Bihar Board &bull; Class 10</span></span>
     </button>
     <nav class="main-nav" aria-label="Main navigation">
@@ -595,6 +705,19 @@ Physics |  | 2 | Chapter Title Here</pre>
         </div>
         <div class="mini mt" id="sleepWindowNote"></div>
       </div>
+      
+      <div class="panel" id="subjectDurationsPanel">
+        <div class="card-title">Study durations &amp; smart timer</div>
+        <p class="card-sub">Suggested defaults (all editable). These are planning estimates, not official BSEB weightage. Marking a chapter <b>Hard</b> adds +30 min and <b>Easy</b> removes &minus;30 min (up to 3h or custom).</p>
+        <div class="field-grid f2">
+          <div><label class="f-label" for="sdMath">Mathematics (min)</label><input type="number" id="sdMath" min="30" max="180" step="15"></div>
+          <div><label class="f-label" for="sdScience">Physics, Chemistry, Biology (min)</label><input type="number" id="sdScience" min="30" max="180" step="15"></div>
+          <div><label class="f-label" for="sdSst">Social Science subjects (min)</label><input type="number" id="sdSst" min="30" max="180" step="15"></div>
+          <div><label class="f-label" for="sdLang">Hindi, Sanskrit, English (min)</label><input type="number" id="sdLang" min="30" max="180" step="15"></div>
+        </div>
+        <div class="switch-row mt"><div>Gentle timer chime<small>Plays a soft sound when a running countdown reaches zero (works while this page is open).</small></div><label class="switch"><input type="checkbox" id="setSoundOn"><span class="track"></span></label></div>
+        <div class="info-banner mt" style="font-size:12.5px"><b>Honest note:</b> Alarms, sounds, and notifications cannot fire reliably when the website/tab is closed or your phone is deeply asleep. Your timer uses saved timestamps so remaining time stays accurate after reloading or locking the screen.</div>
+      </div>
       <div class="panel">
         <div class="card-title">Marks weightage — how the planner prioritises</div>
         <p class="card-sub">The daily plan gives more time to subjects/chapters with more expected marks left, and picks high-weightage chapters first within each subject. Basis (Dec 2026 research): BSEB model-paper pattern analyses — Mathematics 100 (Algebra, Trigonometry, Geometry ~20 each; Number System, Coordinate Geometry, Mensuration, Statistics+Probability ~10 each) · Science 80+20 (Physics 27, Chemistry 26, Biology 27) · Social Science 80+20 (History 20, Geography 20, Political Science 17, Economics 17, Disaster Management 6) · Hindi 100 (Godhuli textbook 40, Varnika 10, grammar 15, writing 15, unseen 20) · Sanskrit 100 (14 Piyusham chapters share the textbook portion). Chapter splits inside a unit are estimates from those analyses — useful for order and time-sharing, never a promise of questions. Always confirm against your school's model paper / biharboardonline.bihar.gov.in.</p>
@@ -815,11 +938,11 @@ function seedChapterDatabase(){
  return out;
 }
 function defaultState(){return{
- version:1, chapters:seedChapterDatabase(), missions:[], studyLog:{}, activityDates:{}, testHistory:[], dayPlans:{}, meta:{updatedAt:""},
+ version:1, chapters:seedChapterDatabase(), missions:[], studyLog:{}, activityDates:{}, testHistory:[], dayPlans:{}, smartTimer:null, meta:{updatedAt:""},
  checklistConfirmed:false, checklistConfirmedAt:"", importReport:null, lastPlan:null,
  profile:{name:""},
  settings:{
-   theme:"light", reducedMotion:false,
+   theme:"light", reducedMotion:false, soundOn:true, subjectDurations:{math:150,science:120,sst:90,lang:60},
    schoolHours:"", freeHours:"", schoolDays:[1,2,3,4,5,6],
    wake:"04:00", sleep:"20:00", studyStart:"", studyEnd:"", breakMin:10, mealMin:0, exerciseMin:0, pujaMin:0, personalMin:0, entertainmentMin:0,
    bathTime:"05:15", bathMin:20, breakfastTime:"06:45", breakfastMin:20,
@@ -846,6 +969,9 @@ function loadState(){
    if(!data||typeof data!=="object")return def;
    const merged=Object.assign(def,data);
    merged.settings=Object.assign(def.settings,data.settings||{});
+   merged.settings.subjectDurations=Object.assign({math:150,science:120,sst:90,lang:60},merged.settings.subjectDurations||{});
+   if(merged.settings.soundOn===undefined)merged.settings.soundOn=true;
+   if(data.smartTimer&&typeof data.smartTimer==="object")merged.smartTimer=data.smartTimer;
    if(merged.settings.examDate==="2027-02-15")merged.settings.examDate="2027-02-17";
    if(merged.settings.syllabusDeadline==="2027-02-11")merged.settings.syllabusDeadline="2027-02-12";
    if(!Array.isArray(merged.settings.examSchedule)||!merged.settings.examSchedule.length)merged.settings.examSchedule=JSON.parse(JSON.stringify(DEFAULT_EXAM_SCHEDULE));
@@ -2846,6 +2972,7 @@ function openChapterModal(id){
   '<div><label class="f-label">Partial progress %</label><input type="number" id="chmProgress" min="0" max="100" value="'+esc(ch.progress||0)+'"></div>'+
   '<div><label class="f-label">Revision stage</label><select id="chmStage" '+((isNew||isCompletedCh(ch))?"":"disabled")+'>'+optionsHTML(REVISION_STAGES,ch.revisionStage||"Not Revised")+'</select></div>'+
   '<div><label class="f-label">Priority</label><select id="chmPriority">'+optionsHTML(PRIORITIES,ch.priority||"Medium")+'</select></div>'+
+  '<div><label class="f-label">Difficulty (adjusts session time)</label><select id="chmDiff">'+optionsHTML(["Easy","Normal","Hard"],ch.difficulty||"Normal")+'</select></div>'+
   '<div><label class="f-label">Estimated minutes</label><input type="number" id="chmEst" min="0" step="5" value="'+esc(ch.estimatedMin==null?90:ch.estimatedMin)+'"></div>'+
   '<div><label class="f-label">Actual study minutes</label><input type="number" id="chmActual" min="0" step="1" value="'+esc(ch.actualMin||0)+'"></div>'+
   '<div><label class="f-label">First studied date</label><input type="date" id="chmFirst" value="'+esc(ch.firstStudyDate||"")+'"></div>'+
@@ -2886,6 +3013,7 @@ function openChapterModal(id){
      ch.subject=subject;ch.subdivision=$("chmSubdiv").value.trim();
      const numVal=$("chmNumber").value.trim();ch.number=numVal===""?"":parseInt(numVal,10);
      ch.title=title;ch.priority=$("chmPriority").value;
+     {const _df=$("chmDiff");if(_df){const oldD=ch.difficulty||"Normal";ch.difficulty=_df.value;if(_df.value!==oldD&&typeof defaultSubjectMinutes==="function"){const base=defaultSubjectMinutes(ch.subject);ch.estimatedMin=clamp(base+(_df.value==="Hard"?30:_df.value==="Easy"?-30:0),30,180);}}}
      ch.estimatedMin=parseInt($("chmEst").value)||0;ch.actualMin=Math.max(0,parseInt($("chmActual").value)||0);
      ch.progress=clamp(parseInt($("chmProgress").value)||0,0,100);
      {const _f=$("chmFirst"),_c=$("chmCompletion");if(_f)ch.firstStudyDate=_f.value;if(_c){ch.completionDate=_c.value;if(isCompletedCh(ch))ch.completedAt=_c.value;}}
@@ -3463,6 +3591,392 @@ async function init(){
  });
 }
 document.addEventListener("DOMContentLoaded",init);
+
+/* ============================================================
+   SMART TIMER, DELAY SHIFT & CARTOON STUDY WORLD (v2 upgrade)
+   Keeps all existing chapters, missions, revisions, weightage,
+   localStorage ("smartStudyPlanner_v1") & cloud sync intact!
+   ============================================================ */
+const OWL_INK="#3b2f2f";
+function owlBuddySVG(mood,size){
+ mood=mood||"idle";size=size||96;
+ let eyes='<circle cx="46" cy="52" r="11" fill="#fffaf0" stroke="'+OWL_INK+'" stroke-width="3"/><circle cx="74" cy="52" r="11" fill="#fffaf0" stroke="'+OWL_INK+'" stroke-width="3"/><circle cx="48" cy="53" r="5" fill="'+OWL_INK+'"/><circle cx="72" cy="53" r="5" fill="'+OWL_INK+'"/><circle cx="50" cy="50" r="1.8" fill="#fff"/><circle cx="74" cy="50" r="1.8" fill="#fff"/>';
+ let wings='<path d="M22 66 C14 78 16 96 30 98 C34 86 31 74 22 66Z" fill="#d9a066" stroke="'+OWL_INK+'" stroke-width="3" stroke-linejoin="round"/><path d="M98 66 C106 78 104 96 90 98 C86 86 89 74 98 66Z" fill="#d9a066" stroke="'+OWL_INK+'" stroke-width="3" stroke-linejoin="round"/>';
+ let extras="";
+ if(mood==="reading"){
+  eyes='<circle cx="46" cy="52" r="11" fill="#fffaf0" stroke="'+OWL_INK+'" stroke-width="3"/><circle cx="74" cy="52" r="11" fill="#fffaf0" stroke="'+OWL_INK+'" stroke-width="3"/><circle cx="47" cy="56" r="4.6" fill="'+OWL_INK+'"/><circle cx="73" cy="56" r="4.6" fill="'+OWL_INK+'"/><circle cx="46" cy="52" r="13.5" fill="none" stroke="#5d7ea7" stroke-width="2.2"/><circle cx="74" cy="52" r="13.5" fill="none" stroke="#5d7ea7" stroke-width="2.2"/>';
+  extras='<g class="owl-book"><path d="M30 82 Q45 76 60 84 L60 105 Q45 98 30 104Z" fill="#7fc8a9" stroke="'+OWL_INK+'" stroke-width="2.8" stroke-linejoin="round"/><path d="M90 82 Q75 76 60 84 L60 105 Q75 98 90 104Z" fill="#a8e0c9" stroke="'+OWL_INK+'" stroke-width="2.8" stroke-linejoin="round"/><line x1="36" y1="88" x2="54" y2="90" stroke="#fff" stroke-width="2"/><line x1="66" y1="90" x2="84" y2="88" stroke="#fff" stroke-width="2"/></g>';
+ }else if(mood==="drinking"){
+  eyes='<path d="M38 52 Q46 45 54 52" fill="none" stroke="'+OWL_INK+'" stroke-width="3.2" stroke-linecap="round"/><path d="M66 52 Q74 45 82 52" fill="none" stroke="'+OWL_INK+'" stroke-width="3.2" stroke-linecap="round"/>';
+  extras='<g class="owl-cup"><path d="M74 68 L94 68 L90 96 L78 96 Z" fill="#cbeeff" stroke="'+OWL_INK+'" stroke-width="2.8" stroke-linejoin="round"/><path d="M76 76 L92 76 L89 94 L79 94 Z" fill="#63b8ff"/><line x1="88" y1="58" x2="84" y2="78" stroke="#ff8a75" stroke-width="3" stroke-linecap="round"/></g><path d="M102 60 Q106 66 102 70 Q98 66 102 60Z" fill="#63b8ff" stroke="'+OWL_INK+'" stroke-width="1.4"/>';
+ }else if(mood==="sleeping"){
+  eyes='<path d="M37 53 Q46 60 55 53" fill="none" stroke="'+OWL_INK+'" stroke-width="3.2" stroke-linecap="round"/><path d="M65 53 Q74 60 83 53" fill="none" stroke="'+OWL_INK+'" stroke-width="3.2" stroke-linecap="round"/>';
+  extras='<g fill="#6e7bb8" font-family="Fredoka,sans-serif" font-weight="700"><text x="84" y="34" font-size="16">Z</text><text x="95" y="22" font-size="13">z</text><text x="104" y="13" font-size="10">z</text></g>';
+ }else if(mood==="dancing"){
+  wings='<path d="M24 62 C8 50 10 34 26 36 C32 45 30 56 24 62Z" fill="#d9a066" stroke="'+OWL_INK+'" stroke-width="3" stroke-linejoin="round"/><path d="M96 62 C112 50 110 34 94 36 C88 45 90 56 96 62Z" fill="#d9a066" stroke="'+OWL_INK+'" stroke-width="3" stroke-linejoin="round"/>';
+  eyes='<path d="M38 51 Q46 42 54 51" fill="none" stroke="'+OWL_INK+'" stroke-width="3.4" stroke-linecap="round"/><path d="M66 51 Q74 42 82 51" fill="none" stroke="'+OWL_INK+'" stroke-width="3.4" stroke-linecap="round"/>';
+  extras='<path d="M20 20 L22 25 L27 25 L23 28 L24 33 L20 30 L16 33 L17 28 L13 25 L18 25 Z" fill="#ffd166" stroke="'+OWL_INK+'" stroke-width="1.3"/><path d="M100 18 L102 22 L106 22 L103 25 L104 29 L100 26 L96 29 L97 25 L94 22 L98 22 Z" fill="#ff8fab" stroke="'+OWL_INK+'" stroke-width="1.3"/>';
+ }
+ return '<svg class="owl-mood-'+mood+'" viewBox="0 0 120 116" width="'+size+'" height="'+size+'" role="img" aria-label="Study owl buddy ('+mood+')"><ellipse cx="60" cy="107" rx="34" ry="6" fill="rgba(59,47,47,0.14)"/><path d="M32 34 L25 16 L46 27 Z" fill="#c98d52" stroke="'+OWL_INK+'" stroke-width="3" stroke-linejoin="round"/><path d="M88 34 L95 16 L74 27 Z" fill="#c98d52" stroke="'+OWL_INK+'" stroke-width="3" stroke-linejoin="round"/><ellipse cx="60" cy="66" rx="37" ry="40" fill="#e6b177" stroke="'+OWL_INK+'" stroke-width="3.2"/><ellipse cx="60" cy="78" rx="25" ry="24" fill="#fff2d6"/>'+wings+'<circle cx="34" cy="60" r="4.5" fill="#ffb3a7" opacity="0.7"/><circle cx="86" cy="60" r="4.5" fill="#ffb3a7" opacity="0.7"/>'+eyes+'<path d="M55 59 L65 59 L60 67 Z" fill="#f7a048" stroke="'+OWL_INK+'" stroke-width="2.5" stroke-linejoin="round"/>'+extras+'</svg>';
+}
+function subjectStickerSVG(name,size){
+ size=size||34;
+ const k=String(name||"").toLowerCase();
+ const box=(bg,inner)=>'<svg viewBox="0 0 40 40" width="'+size+'" height="'+size+'" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="11" fill="'+bg+'" stroke="'+OWL_INK+'" stroke-width="2.2"/>'+inner+'</svg>';
+ if(k.includes("math"))return box("#d7efff",'<path d="M10 30 L10 10 L30 30 Z" fill="#fffaf0" stroke="'+OWL_INK+'" stroke-width="2.2" stroke-linejoin="round"/><path d="M22 10 L30 18" stroke="#ff8a75" stroke-width="3" stroke-linecap="round"/>');
+ if(k.includes("phys"))return box("#fff0c2",'<circle cx="20" cy="18" r="8" fill="#ffe680" stroke="'+OWL_INK+'" stroke-width="2.2"/><rect x="16" y="26" width="8" height="5" rx="2" fill="#d3dbe8" stroke="'+OWL_INK+'" stroke-width="1.8"/>');
+ if(k.includes("chem"))return box("#d8f8ea",'<path d="M16 9 L24 9 M17 9 L17 17 L11 29 Q10 31 13 31 L27 31 Q30 31 29 29 L23 17 L23 9" fill="#fff" stroke="'+OWL_INK+'" stroke-width="2" stroke-linejoin="round"/><path d="M14 25 L26 25 L28 30 L12 30 Z" fill="#7fe3b6"/>');
+ if(k.includes("bio"))return box("#dcf7dc",'<path d="M12 29 C12 16 20 11 29 11 C29 21 24 29 12 29 Z" fill="#89d98c" stroke="'+OWL_INK+'" stroke-width="2.1" stroke-linejoin="round"/><path d="M11 30 L24 17" stroke="'+OWL_INK+'" stroke-width="2" stroke-linecap="round"/>');
+ if(k.includes("hist"))return box("#f3e2d3",'<circle cx="20" cy="20" r="10" fill="#fffaf0" stroke="'+OWL_INK+'" stroke-width="2.1"/><path d="M20 13 L20 20 L25 23" fill="none" stroke="'+OWL_INK+'" stroke-width="2.2" stroke-linecap="round"/>');
+ if(k.includes("geo"))return box("#d7f0fc",'<circle cx="20" cy="20" r="10" fill="#82ccf2" stroke="'+OWL_INK+'" stroke-width="2.1"/><path d="M14 15 Q19 13 21 19 Q18 23 14 22 Z" fill="#8fd694"/>');
+ if(k.includes("pol"))return box("#e8e3ff",'<path d="M10 15 L20 9 L30 15 Z" fill="#f7d794" stroke="'+OWL_INK+'" stroke-width="2"/><rect x="13" y="16" width="4" height="11" fill="#fff" stroke="'+OWL_INK+'" stroke-width="1.5"/><rect x="23" y="16" width="4" height="11" fill="#fff" stroke="'+OWL_INK+'" stroke-width="1.5"/>');
+ if(k.includes("econ"))return box("#fff3cc",'<circle cx="20" cy="20" r="9.5" fill="#ffd97d" stroke="'+OWL_INK+'" stroke-width="2"/><text x="20" y="24" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="12" fill="'+OWL_INK+'">&#8377;</text>');
+ if(k.includes("disast"))return box("#ffe4d6",'<circle cx="20" cy="20" r="9.5" fill="#fffaf0" stroke="'+OWL_INK+'" stroke-width="2.1"/><circle cx="20" cy="20" r="4.5" fill="#ff8a75" stroke="'+OWL_INK+'" stroke-width="1.8"/>');
+ if(k.includes("hindi"))return box("#ffe4e8",'<path d="M9 12 Q15 10 20 13 L20 29 Q15 26 9 29 Z" fill="#fffaf0" stroke="'+OWL_INK+'" stroke-width="2"/><path d="M31 12 Q25 10 20 13 L20 29 Q25 26 31 29 Z" fill="#ffd2dc" stroke="'+OWL_INK+'" stroke-width="2"/>');
+ if(k.includes("sansk"))return box("#fcecc9",'<rect x="9" y="13" width="22" height="14" rx="4" fill="#fff2c6" stroke="'+OWL_INK+'" stroke-width="2"/><line x1="14" y1="18" x2="26" y2="18" stroke="'+OWL_INK+'" stroke-width="1.8"/><line x1="14" y1="22" x2="23" y2="22" stroke="'+OWL_INK+'" stroke-width="1.8"/>');
+ return box("#ece5ff",'<rect x="12" y="9" width="16" height="22" rx="3" fill="#c5b4f5" stroke="'+OWL_INK+'" stroke-width="2"/>');
+}
+
+function defaultSubjectMinutes(subj){
+ const d=S.settings.subjectDurations||{math:150,science:120,sst:90,lang:60};
+ const s=String(subj||"").toLowerCase();
+ if(s.includes("math"))return clamp(+d.math||150,30,180);
+ if(s.includes("phys")||s.includes("chem")||s.includes("bio"))return clamp(+d.science||120,30,180);
+ if(s.includes("hist")||s.includes("geo")||s.includes("pol")||s.includes("econ")||s.includes("disast"))return clamp(+d.sst||90,30,180);
+ return clamp(+d.lang||60,30,180);
+}
+
+function gentleChime(){
+ if(S.settings.soundOn===false)return;
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  const ctx=new AC(),now=ctx.currentTime;
+  [523.25,659.25,783.99,1046.5].forEach((f,i)=>{
+   const o=ctx.createOscillator(),g=ctx.createGain();
+   o.type="sine";o.frequency.value=f;
+   g.gain.setValueAtTime(0.001,now+i*0.15);
+   g.gain.exponentialRampToValueAtTime(0.11,now+i*0.15+0.04);
+   g.gain.exponentialRampToValueAtTime(0.0001,now+i*0.15+0.55);
+   o.connect(g);g.connect(ctx.destination);
+   o.start(now+i*0.15);o.stop(now+i*0.15+0.58);
+  });
+ }catch(e){}
+}
+
+const SMART_RING_C=2*Math.PI*102; // 640.88
+let smartTickInt=null,lastSmartBreakMin=-1;
+
+function stFormatHMS(sec){
+ sec=Math.max(0,Math.floor(sec));
+ const h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60;
+ return h>0?(pad(h)+":"+pad(m)+":"+pad(s)):(pad(m)+":"+pad(s));
+}
+function smartElapsedSec(tm){
+ if(!tm)return 0;
+ if(tm.status==="running"&&tm.startedAtMs)return (+tm.elapsedSec||0)+Math.max(0,Math.floor((Date.now()-tm.startedAtMs)/1000));
+ return +tm.elapsedSec||0;
+}
+function smartRemainingSec(tm){return tm?Math.max(0,(+tm.totalSec||0)-smartElapsedSec(tm)):0;}
+function isNapNow(){
+ const now=new Date(),cur=now.getHours()*60+now.getMinutes();
+ const dp=dayPlanFor(todayISO());
+ const napMin=dp.napMin==null?(+S.settings.usualNapMin||0):+dp.napMin;
+ if(napMin>0){
+  const ls=clockToMinutes(S.settings.lunchTime);
+  const ns=ls!=null?(ls+(+S.settings.lunchMin||30)):13*60+30;
+  if(cur>=ns&&cur<ns+napMin)return true;
+ }
+ const bed=bedtimeMinFor(plannedWakeMin());
+ return cur>=bed;
+}
+function ensureSmartTimer(mission){
+ if(!mission)return null;
+ const t=todayISO();
+ if(S.smartTimer&&S.smartTimer.missionId===mission.id&&S.smartTimer.dateISO===t)return S.smartTimer;
+ const durMin=clamp(+mission.estMin||defaultSubjectMinutes(mission.subject),15,240);
+ S.smartTimer={
+  missionId:mission.id,dateISO:t,status:mission.status==="done"?"done":"idle",
+  totalSec:durMin*60,elapsedSec:0,startedAtMs:null,pauseStartMs:null,pauseReason:"",pauseLog:[]
+ };
+ lastSmartBreakMin=-1;
+ save();
+ return S.smartTimer;
+}
+function smartPause(askReason){
+ const tm=S.smartTimer;if(!tm||tm.status!=="running")return;
+ tm.elapsedSec=smartElapsedSec(tm);
+ tm.startedAtMs=null;tm.status="paused";tm.pauseStartMs=Date.now();tm.pauseReason="";
+ save();renderToday();
+ if(askReason)toast("Timer paused — owl is sipping water! Pick an optional reason below.","ok");
+}
+function smartStartOrResume(missionId){
+ const t=todayISO();
+ const list=missionsForDate(t);
+ const m=list.find(x=>x.id===missionId)||list.find(x=>x.status!=="done");
+ if(!m)return;
+ // Only one timer can run at a time!
+ if(S.smartTimer&&S.smartTimer.missionId!==m.id&&S.smartTimer.status==="running"){
+  smartPause(false);
+  toast("Paused previous task so only one timer runs at a time.","ok");
+ }
+ const tm=ensureSmartTimer(m);
+ if(tm.status==="running")return;
+ if(tm.status==="paused"&&tm.pauseStartMs){
+  const pausedSec=Math.max(0,Math.floor((Date.now()-tm.pauseStartMs)/1000));
+  const pausedMin=Math.round(pausedSec/60);
+  tm.pauseLog=tm.pauseLog||[];
+  tm.pauseLog.push({sec:pausedSec,reason:tm.pauseReason||"Break"});
+  if(pausedMin>=1){
+   const dp=dayPlanFor(t);
+   dp.pauseShiftMin=(+dp.pauseShiftMin||0)+pausedMin;
+   dp.moved=dp.moved||[];
+   dp.moved.unshift("Paused "+fmtDuration(pausedMin)+(tm.pauseReason?(" ("+tm.pauseReason+")"):"")+" — later unstarted tasks shifted forward without cutting meals or sleep.");
+   dp.moved=dp.moved.slice(0,8);
+  }
+  tm.pauseStartMs=null;tm.pauseReason="";
+ }
+ tm.status="running";tm.startedAtMs=Date.now();
+ save();renderToday();
+}
+function smartFinishTask(missionId,isEarly){
+ const t=todayISO();
+ const m=missionsForDate(t).find(x=>x.id===missionId);
+ if(!m)return;
+ const tm=ensureSmartTimer(m);
+ const elSec=smartElapsedSec(tm);
+ const actualMin=Math.max(isEarly?1:Math.round(tm.totalSec/60),Math.round(elSec/60));
+ tm.elapsedSec=elSec;tm.startedAtMs=null;tm.pauseStartMs=null;tm.status="done";
+ save();
+ if(!isEarly)gentleChime();
+ renderToday();
+ // Open existing "Chapter finished?" confirmation modal with prefilled real minutes!
+ openTaskTickModal(m.id);
+ setTimeout(()=>{
+  const fi=$("finActual");if(fi)fi.value=actualMin;
+ },60);
+}
+function openForgotPauseModal(){
+ const tm=S.smartTimer;if(!tm)return;
+ openModal(
+  '<div class="spread"><h2 style="font-size:19px">Forgot to pause?</h2><button class="icon-btn" id="fpClose" aria-label="Close">&#10005;</button></div>'+
+  '<p class="mini mt">Remove the minutes you were away. Real study time stays accurate and later tasks shift forward gently.</p>'+
+  '<div class="btn-row mt"><button class="btn small soft-btn" data-fp-q="5">&minus;5m</button><button class="btn small soft-btn" data-fp-q="10">&minus;10m</button><button class="btn small soft-btn" data-fp-q="15">&minus;15m</button><button class="btn small soft-btn" data-fp-q="30">&minus;30m</button></div>'+
+  '<div class="mt"><label class="f-label" for="fpMins">Minutes away</label><input type="number" id="fpMins" min="1" max="180" value="10"></div>'+
+  '<div class="btn-row mt" style="justify-content:flex-end"><button class="btn" id="fpCancel">Cancel</button><button class="btn primary" id="fpApply">Remove away time</button></div>'
+ ,false);
+ setTimeout(()=>{
+  const c1=$("fpClose"),c2=$("fpCancel"),ap=$("fpApply");
+  if(c1)c1.onclick=closeModal;if(c2)c2.onclick=closeModal;
+  $("[data-fp-q]").forEach(b=>b.onclick=()=>{const i=$("fpMins");if(i)i.value=b.dataset.fpQ;});
+  if(ap)ap.onclick=()=>{
+   const mins=clamp(parseInt($("fpMins").value)||0,1,180);
+   const live=smartElapsedSec(tm);
+   tm.elapsedSec=Math.max(0,live-mins*60);
+   if(tm.status==="running")tm.startedAtMs=Date.now();
+   const dp=dayPlanFor(todayISO());
+   dp.pauseShiftMin=(+dp.pauseShiftMin||0)+mins;
+   dp.moved=dp.moved||[];
+   dp.moved.unshift("Removed "+mins+"m away time — later tasks shifted forward.");
+   dp.moved=dp.moved.slice(0,8);
+   save();closeModal();renderToday();
+   toast("Removed "+mins+"m away time. Real study timer updated.","ok");
+  };
+ },40);
+}
+function checkSmartTimerFeasibility(){
+ const deadline=S.settings.syllabusDeadline||"2027-02-12";
+ const daysLeft=Math.max(1,daysBetween(todayISO(),deadline));
+ const remCh=S.chapters.filter(c=>!isCompletedCh(c));
+ const remMin=remCh.reduce((a,c)=>a+remainingChapterMin(c),0);
+ const win=studyWindowFor(todayISO());
+ const dailyCapMin=Math.max(60,win.windowMin);
+ return {daysLeft,remCount:remCh.length,remHours:remMin/60,neededPerDay:(remMin/60)/daysLeft,capPerDay:dailyCapMin/60,fits:(remMin/daysLeft)<=dailyCapMin};
+}
+
+function startSmartTickLoop(){
+ if(smartTickInt)clearInterval(smartTickInt);
+ smartTickInt=setInterval(()=>{
+  const tm=S.smartTimer;if(!tm)return;
+  if(tm.status==="running"){
+   const rem=smartRemainingSec(tm);
+   const dg=$("smartRingDigits"),rf=$("smartRingFg");
+   if(dg)dg.textContent=stFormatHMS(rem);
+   if(rf&&tm.totalSec>0){
+    const ratio=clamp(rem/tm.totalSec,0,1);
+    rf.setAttribute("stroke-dashoffset",String(SMART_RING_C*(1-ratio)));
+   }
+   const elMin=Math.floor(smartElapsedSec(tm)/60);
+   if(elMin>0&&elMin%50===0&&elMin!==lastSmartBreakMin){
+    lastSmartBreakMin=elMin;
+    toast("You studied "+elMin+" minutes! Take a gentle 10-minute water &amp; stretch break.","ok");
+   }
+   if(rem<=0){
+    const m=missionsForDate(todayISO()).find(x=>x.id===tm.missionId);
+    if(m&&m.status!=="done"){smartFinishTask(m.id,false);}
+   }
+  }else if(tm.status==="paused"&&tm.pauseStartMs){
+   const pe=$("smartPausedFor");
+   if(pe)pe.textContent="Paused "+stFormatHMS(Math.floor((Date.now()-tm.pauseStartMs)/1000));
+  }
+ },1000);
+}
+
+// Wrap renderToday so the Today view shows our Friendly Timer Ring, Owl Buddy, Pause Reasons, Shifted Times & Subject Icons!
+const _origRenderToday=renderToday;
+renderToday=function(){
+ _origRenderToday();
+ const t=todayISO(),dp=dayPlanFor(t),shiftMin=+dp.pauseShiftMin||0;
+ const brandIcon=$("brandOwlIcon");if(brandIcon)brandIcon.innerHTML=owlBuddySVG("idle",34);
+ const todays=missionsForDate(t).slice().sort((a,b)=>(a.slotMin||9999)-(b.slotMin||9999));
+ const plan=ensureTodayPlan();
+ const bedLimit=plan.bedMin||1200;
+
+ // Choose active smart mission (or first undone mission)
+ let activeM=null;
+ if(S.smartTimer&&S.smartTimer.dateISO===t){activeM=todays.find(m=>m.id===S.smartTimer.missionId&&m.status!=="done")||null;}
+ if(!activeM)activeM=todays.find(m=>m.status!=="done")||null;
+
+ const cc=$("currentTaskCard");
+ if(cc){
+  if(!activeM){
+   const allDone=todays.length>0;
+   cc.innerHTML='<div class="smart-hero '+(allDone?"is-done":"")+'"><div class="smart-hero-grid"><div class="ring-btn" style="cursor:default"><div class="owl-wrap">'+owlBuddySVG(allDone?"dancing":isNapNow()?"sleeping":"idle",108)+'</div></div><div class="smart-info"><div class="smart-title">'+(allDone?"All of today’s study blocks are done!":"No study plan for today yet")+'</div><p class="smart-meta">'+(allDone?"Amazing work! Take a calm rest — tomorrow builds itself from your real progress.":"Set your wake-up and bedtime above to build today’s study blocks.")+'</p></div></div></div>';
+  }else{
+   const tm=ensureSmartTimer(activeM);
+   const rem=smartRemainingSec(tm);
+   const ratio=tm.totalSec>0?clamp(rem/tm.totalSec,0,1):0;
+   const offset=SMART_RING_C*(1-ratio);
+   const mood=tm.status==="running"?"reading":tm.status==="paused"?"drinking":tm.status==="done"?"dancing":(isNapNow()?"sleeping":"idle");
+   const stateTxt=tm.status==="running"?"Studying — tap ring to pause":tm.status==="paused"?"Paused — sipping water":tm.status==="done"?"Session complete!":"Tap ring or Start";
+   const pElapsed=tm.status==="paused"&&tm.pauseStartMs?Math.floor((Date.now()-tm.pauseStartMs)/1000):0;
+   const totalMin=Math.round((+tm.totalSec||0)/60);
+
+   cc.innerHTML=
+    '<div class="smart-hero '+(tm.status==="paused"?"is-paused":tm.status==="done"?"is-done":"")+'">'+
+     '<div class="smart-hero-grid">'+
+      '<button type="button" class="ring-btn" id="smartRingBtn" aria-label="Toggle study timer">'+
+       '<svg class="ring-svg" viewBox="0 0 240 240" aria-hidden="true"><circle class="ring-bg" cx="120" cy="120" r="102"/><circle class="ring-fg" id="smartRingFg" cx="120" cy="120" r="102" stroke-dasharray="'+SMART_RING_C.toFixed(2)+'" stroke-dashoffset="'+offset.toFixed(2)+'"/></svg>'+
+       '<div class="ring-inner"><div class="owl-wrap">'+owlBuddySVG(mood,88)+'</div><div class="ring-digits" id="smartRingDigits">'+stFormatHMS(rem)+'</div><div class="ring-state">'+stateTxt+'</div></div>'+
+      '</button>'+
+      '<div class="smart-info">'+
+       '<div class="smart-head">'+subjectStickerSVG(activeM.subject,46)+'<div><div class="mini" style="font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em">'+(activeM.kind==="Revision"?("Revision · "+esc(activeM.revisionLabel||"")):"Smart Duration Timer")+' · '+fmtDuration(totalMin)+'</div><div class="smart-title">'+esc(activeM.subject)+' · Ch '+esc(activeM.chapterNumber)+' — '+esc(activeM.title||"")+'</div><div class="smart-meta">Only real study time counts'+(shiftMin>0?(" · shifted +"+fmtDuration(shiftMin)+" from pauses"):"")+'</div></div></div>'+
+       (totalMin>50?'<div class="break-tip-bar"><span>&#128167;</span><span>Long session: take a gentle 10-minute break after every 50 minutes.</span></div>':"")+
+       (tm.status==="paused"?('<div class="pause-chip-bar"><b style="font-size:12.5px">Why paused?</b>'+["Toilet","Bath","Phone call","Meal","Other"].map(r=>'<button type="button" class="btn small '+(tm.pauseReason===r?"warm-btn":"soft-btn")+'" data-st-reason="'+r+'">'+r+'</button>').join("")+'<span class="mini" id="smartPausedFor" style="margin-left:auto;font-weight:800">Paused '+stFormatHMS(pElapsed)+'</span></div>'):"")+
+       '<div class="smart-btn-grid">'+
+        (tm.status==="running"?'<button type="button" class="btn lg-btn warm-btn" id="smartPauseBtn">Pause</button>':
+         tm.status==="paused"?'<button type="button" class="btn lg-btn primary" id="smartResumeBtn">Resume</button>':
+         '<button type="button" class="btn lg-btn primary" id="smartStartBtn">Start timer</button>')+
+        '<button type="button" class="btn lg-btn mint-btn" id="smartFinishBtn">Finish</button>'+
+        '<button type="button" class="btn small soft-btn" id="smartPlus15Btn">+15 min</button>'+
+        '<button type="button" class="btn small soft-btn" id="smartEarlyBtn">Finish early</button>'+
+        '<button type="button" class="btn small soft-btn" id="smartForgotBtn">Forgot to pause?</button>'+
+       '</div>'+
+      '</div>'+
+     '</div>'+
+    '</div>';
+
+   const rb=$("smartRingBtn"),sb=$("smartStartBtn"),pb=$("smartPauseBtn"),rsb=$("smartResumeBtn"),fb=$("smartFinishBtn"),p15=$("smartPlus15Btn"),eb=$("smartEarlyBtn"),fpb=$("smartForgotBtn");
+   if(rb)rb.onclick=()=>{if(tm.status==="running")smartPause(true);else smartStartOrResume(activeM.id);};
+   if(sb)sb.onclick=()=>smartStartOrResume(activeM.id);
+   if(rsb)rsb.onclick=()=>smartStartOrResume(activeM.id);
+   if(pb)pb.onclick=()=>smartPause(true);
+   if(fb)fb.onclick=()=>smartFinishTask(activeM.id,false);
+   if(eb)eb.onclick=()=>smartFinishTask(activeM.id,true);
+   if(p15)p15.onclick=()=>{tm.totalSec+=900;activeM.estMin=(+activeM.estMin||60)+15;save();renderToday();toast("+15 minutes added to this session.","ok");};
+   if(fpb)fpb.onclick=openForgotPauseModal;
+   $("[data-st-reason]",cc).forEach(b=>{b.onclick=()=>{tm.pauseReason=b.dataset.stReason;save();renderToday();};});
+  }
+ }
+
+ // What moved & honest fit check banner
+ const mb=$("movedBanner");
+ if(mb){
+  const parts=[];
+  const feas=checkSmartTimerFeasibility();
+  if(feas.remCount>0&&!feas.fits){
+   parts.push('<div class="warn-banner mt"><b>Calm check for '+esc(fmtDate(S.settings.syllabusDeadline||"2027-02-12"))+':</b> Your '+feas.remCount+' remaining chapters need ~<b>'+feas.neededPerDay.toFixed(1)+'h/day</b>, while your current window holds ~<b>'+feas.capPerDay.toFixed(1)+'h/day</b>. You can adjust chapter Easy/Normal times or add a short evening block.</div>');
+  }
+  if((dp.moved&&dp.moved.length)||shiftMin>0){
+   parts.push('<div class="moved-box"><div class="spread"><b>&#128260; What moved today</b><button type="button" class="btn small soft-btn" id="clearMovedBtn">Got it</button></div><ul>'+(dp.moved||[]).map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></div>');
+  }
+  mb.innerHTML=parts.join("");
+  const cmb=$("clearMovedBtn");if(cmb)cmb.onclick=()=>{dp.moved=[];save();renderToday();};
+ }
+
+ // Upgrade Today's timeline rows with Subject Cartoon Icons, Shifted Clock Times & Focus Timer button!
+ const dtl=$("dayTimeline");
+ if(dtl&&todays.length){
+  dtl.innerHTML=todays.map(m=>{
+   const done=m.status==="done";
+   const isRev=m.kind==="Revision";
+   const isAct=activeM&&m.id===activeM.id&&!done;
+   const sMin=(+m.startMin||0)+(done?0:shiftMin);
+   const eMin=(+m.endMin||0)+(done?0:shiftMin);
+   const overflow=!done&&eMin>bedLimit;
+   return '<div class="tl-item '+(done?"tl-done":isAct?"tl-active-smart":overflow?"tl-missed":"")+'">'+
+    '<div class="tl-time">'+minutesToClock(sMin)+' &ndash; '+minutesToClock(eMin)+(shiftMin>0&&!done?'<small>shifted +'+fmtDuration(shiftMin)+'</small>':(overflow?'<small>past bedtime &rarr; carry tomorrow</small>':""))+'</div>'+
+    '<span class="tl-subj-icon">'+subjectStickerSVG(m.subject,36)+'</span>'+
+    '<div><div class="tl-title">'+esc(m.subject)+' &middot; Ch '+esc(m.chapterNumber)+' &mdash; '+esc(m.title||"")+'</div>'+
+    '<div class="tl-sub"><span class="badge '+(isRev?"":"done")+'">'+(isRev?("Revision &middot; "+esc(m.revisionLabel||"")):"New chapter")+'</span> '+fmtDuration(+m.estMin||60)+(overflow?' <span class="badge miss-badge">Move to tomorrow (sleep safe)</span>':"")+'</div></div>'+
+    '<div class="flex" style="gap:6px;justify-content:flex-end">'+(!done?'<button type="button" class="btn small soft-btn" data-st-focus="'+esc(m.id)+'">'+(isAct&&S.smartTimer&&S.smartTimer.status==="running"?"Pause":"Focus")+'</button>':"")+'<label class="check-row"><input type="checkbox" data-smart-toggle="'+esc(m.id)+'"'+(done?" checked":"")+'> Done</label></div></div>';
+  }).join("");
+  $("[data-st-focus]",dtl).forEach(b=>{
+   b.onclick=()=>{
+    const id=b.dataset.stFocus;
+    if(S.smartTimer&&S.smartTimer.missionId===id&&S.smartTimer.status==="running")smartPause(true);
+    else{smartStartOrResume(id);window.scrollTo({top:0,behavior:S.settings.reducedMotion?"auto":"smooth"});}
+   };
+  });
+ }
+};
+
+// Keep Settings "Study durations & smart timer" inputs synced
+const _origRenderSettings=renderSettings;
+renderSettings=function(){
+ _origRenderSettings();
+ const d=S.settings.subjectDurations||{math:150,science:120,sst:90,lang:60};
+ const sv=(id,v)=>{const el=$(id);if(el&&document.activeElement!==el)el.value=v;};
+ sv("sdMath",d.math);sv("sdScience",d.science);sv("sdSst",d.sst);sv("sdLang",d.lang);
+ const so=$("setSoundOn");if(so)so.checked=S.settings.soundOn!==false;
+};
+
+document.addEventListener("change",e=>{
+ const id=e.target&&e.target.id;
+ if(id==="sdMath"||id==="sdScience"||id==="sdSst"||id==="sdLang"){
+  S.settings.subjectDurations=Object.assign({math:150,science:120,sst:90,lang:60},S.settings.subjectDurations||{});
+  const map={sdMath:"math",sdScience:"science",sdSst:"sst",sdLang:"lang"};
+  S.settings.subjectDurations[map[id]]=clamp(parseInt(e.target.value)||60,30,180);
+  save();toast("Default study duration saved.","ok");
+ }else if(id==="setSoundOn"){
+  S.settings.soundOn=e.target.checked;save();
+ }
+});
+
+// Catch up timer automatically if tab/screen was locked and time ran out!
+document.addEventListener("visibilitychange",()=>{
+ if(document.visibilityState==="visible"&&S.smartTimer&&S.smartTimer.status==="running"){
+  const rem=smartRemainingSec(S.smartTimer);
+  if(rem<=0){
+   const m=missionsForDate(todayISO()).find(x=>x.id===S.smartTimer.missionId);
+   if(m&&m.status!=="done")smartFinishTask(m.id,false);
+  }else{
+   renderToday();
+  }
+ }
+});
+
+// Start smart timer tick loop right after DOM loads
+document.addEventListener("DOMContentLoaded",()=>{
+ setTimeout(()=>{
+  startSmartTickLoop();
+  renderToday();
+  if(S.smartTimer&&S.smartTimer.status==="running"&&smartRemainingSec(S.smartTimer)<=0){
+   const m=missionsForDate(todayISO()).find(x=>x.id===S.smartTimer.missionId);
+   if(m&&m.status!=="done")smartFinishTask(m.id,false);
+  }
+ },180);
+});
+
 </script>
 </body>
 </html>

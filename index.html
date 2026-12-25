@@ -3255,8 +3255,11 @@ function askCloudChoice(cloudState){
    },40);
  });
 }
+const AUTH_CACHE_KEY="smartStudyPlanner_auth_v1";
+function saveAuthCache(u){try{if(u)SafeStore.set(AUTH_CACHE_KEY,JSON.stringify({id:u.id,email:u.email,name:u.name||"",picture:u.picture||"",provider:u.provider||"demo"}));else SafeStore.remove(AUTH_CACHE_KEY);}catch(e){}}
+function loadAuthCache(){try{const raw=SafeStore.get(AUTH_CACHE_KEY);return raw?JSON.parse(raw):null;}catch(e){return null;}}
 async function onSignedIn(user){
- authUser=user;
+ authUser=user;saveAuthCache(user);
  let cloud=null;
  try{const res=await apiFetch("/api/state",null,12000);if(res.ok)cloud=await res.json();}catch(e){}
  if(cloud&&cloud.exists&&cloud.state){
@@ -3283,26 +3286,34 @@ async function onSignedIn(user){
 async function signOut(){
  if(cloudDirty)await pushCloudState();
  try{await apiFetch("/api/auth/logout",{method:"POST"},8000);}catch(e){}
- authUser=null;cloudDirty=false;
+ authUser=null;cloudDirty=false;saveAuthCache(null);
  setSyncChip("On this device only");
  renderAuthUI();
  toast("Signed out. Your planner stays saved on this device; sign in again to sync the cloud copy.","ok");
 }
 async function initAuth(){
+ const cached=loadAuthCache();
+ if(cached&&cached.email){authUser=cached;renderAuthUI();}
  try{
-   const cfgRes=await apiFetch("/api/config",null,3000);
+   const cfgRes=await apiFetch("/api/config",null,12000);
    if(!cfgRes.ok)throw new Error("config unavailable");
    const cfg=await cfgRes.json();
    authMode=cfg.mode==="google"?"google":"demo";
    googleClientId=cfg.clientId||"";
- }catch(e){authMode="local";renderAuthUI();return;}
+ }catch(e){authMode="local";if(!cached)authUser=null;renderAuthUI();return;}
  try{
-   const meRes=await apiFetch("/api/me",null,4000);
-   const me=meRes.ok?await meRes.json():null;
+   const meRes=await apiFetch("/api/me",null,12000);
+   let me=meRes.ok?await meRes.json():null;
+   if((!me||!me.user)&&authMode==="demo"&&cached&&cached.provider==="demo"&&cached.email){
+     try{
+       const reRes=await apiFetch("/api/auth/demo",{method:"POST",body:JSON.stringify({name:cached.name||"",email:cached.email})},12000);
+       if(reRes.ok)me=await reRes.json();
+     }catch(e3){}
+   }
    if(me&&me.user){
-     authUser=me.user;
+     authUser=me.user;saveAuthCache(me.user);
      let cloud=null;
-     try{const r=await apiFetch("/api/state",null,8000);if(r.ok)cloud=await r.json();}catch(e2){}
+     try{const r=await apiFetch("/api/state",null,12000);if(r.ok)cloud=await r.json();}catch(e2){}
      if(cloud&&cloud.exists&&cloud.state){
        const localUpdated=(S.meta&&S.meta.updatedAt)||"";
        if(!S.chapters.length||(cloud.updatedAt||"")>=(localUpdated||""))applyCloudState(cloud.state);
@@ -3312,7 +3323,7 @@ async function initAuth(){
      return;
    }
  }catch(e){}
- renderAuthUI();
+ authUser=null;renderAuthUI();
 }
 
 /* ============================================================

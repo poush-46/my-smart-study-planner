@@ -1,4 +1,4 @@
-// Daily Study Planner — website server (zero dependencies, Node >= 18)
+﻿// Daily Study Planner — website server (zero dependencies, Node >= 18)
 // Serves the planner UI and provides:
 //   • Google Sign-In (Google Identity Services ID-token verification)
 //   • Preview demo sign-in (only when no Google Client ID is configured)
@@ -32,6 +32,31 @@ const GOOGLE_CLIENT_ID = (process.env.GOOGLE_CLIENT_ID || '').trim();
 const DATA_DIR = process.env.DATA_DIR || path.join(DIR, 'data');
 const DATA_FILE = path.join(DATA_DIR, 'store.json');
 const SESSION_DAYS = 30;
+const SESSION_SECRET = (process.env.SESSION_SECRET || process.env.GOOGLE_CLIENT_ID || 'bseb-study-planner-session-key-v1').trim();
+
+function signSessionPayload(payloadObj) {
+  const data = Buffer.from(JSON.stringify(payloadObj), 'utf8').toString('base64url');
+  const sig = crypto.createHmac('sha256', SESSION_SECRET).update(data).digest('base64url');
+  return `${data}.${sig}`;
+}
+
+function verifySessionPayload(token) {
+  if (!token || typeof token !== 'string' || !token.includes('.')) return null;
+  const parts = token.split('.');
+  if (parts.length !== 2) return null;
+  const [data, sig] = parts;
+  const expected = crypto.createHmac('sha256', SESSION_SECRET).update(data).digest('base64url');
+  const sigBuf = Buffer.from(sig);
+  const expBuf = Buffer.from(expected);
+  if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) return null;
+  try {
+    const parsed = JSON.parse(Buffer.from(data, 'base64url').toString('utf8'));
+    if (!parsed || !parsed.id || !parsed.exp || parsed.exp < Date.now()) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
 
 // ---- persistent store: users + sessions + per-user planner state ----
 let store = { users: {}, sessions: {} };
@@ -82,15 +107,26 @@ function upsertUser(id, fields) {
   };
   return store.users[id];
 }
-function createSession(userId) {
-  const token = crypto.randomBytes(32).toString('hex');
-  store.sessions[token] = { userId, expiresAt: Date.now() + SESSION_DAYS * 86400000 };
+function createSession(user) {
+  const expiresAt = Date.now() + SESSION_DAYS * 86400000;
+  const userId = typeof user === 'string' ? user : user.id;
+  const uObj = typeof user === 'object' && user ? user : store.users[userId];
+  const token = signSessionPayload({
+    id: userId,
+    email: (uObj && uObj.email) || '',
+    name: (uObj && uObj.name) || '',
+    picture: (uObj && uObj.picture) || '',
+    provider: (uObj && uObj.provider) || 'demo',
+    exp: expiresAt
+  });
+  store.sessions[token] = { userId, expiresAt };
   saveStore();
   return token;
 }
 function sessionCookie(req, token) {
-  const proto = req.headers['x-forwarded-proto'];
-  const secure = proto === 'https' ? '; Secure' : '';
+  const proto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim();
+  const isHttps = proto === 'https' || !!(req.socket && req.socket.encrypted);
+  const secure = isHttps ? '; Secure' : '';
   return `sp_session=${token}; HttpOnly;${secure} Path=/; SameSite=Lax; Max-Age=${SESSION_DAYS * 86400}`;
 }
 function parseCookies(req) {
@@ -107,8 +143,20 @@ function currentUser(req) {
   const token = parseCookies(req).sp_session;
   if (!token) return null;
   const sess = store.sessions[token];
-  if (!sess) return null;
-  return store.users[sess.userId] || null;
+  if (sess && store.users[sess.userId]) {
+    return store.users[sess.userId];
+  }
+  const payload = verifySessionPayload(token);
+  if (!payload) return null;
+  const restored = upsertUser(payload.id, {
+    email: payload.email,
+    name: payload.name,
+    picture: payload.picture,
+    provider: payload.provider || 'demo'
+  });
+  store.sessions[token] = { userId: restored.id, expiresAt: payload.exp };
+  saveStore();
+  return restored;
 }
 
 function sendJSON(res, status, obj, extraHeaders) {
@@ -167,7 +215,7 @@ const server = http.createServer(async (req, res) => {
         const g = await verifyGoogleToken(body.credential);
         const user = upsertUser(g.id, { email: g.email, name: g.name, picture: g.picture, provider: 'google' });
         saveStore();
-        const token = createSession(user.id);
+        const token = createSession(user);
         return sendJSON(res, 200, { user: publicUser(user) }, { 'Set-Cookie': sessionCookie(req, token) });
       } catch (e) {
         return sendJSON(res, 401, { error: e.message });
@@ -182,14 +230,16 @@ const server = http.createServer(async (req, res) => {
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return sendJSON(res, 400, { error: 'Enter a valid email for the preview account.' });
       const user = upsertUser('demo:' + email, { email, name: name || email.split('@')[0], picture: '', provider: 'demo' });
       saveStore();
-      const token = createSession(user.id);
+      const token = createSession(user);
       return sendJSON(res, 200, { user: publicUser(user) }, { 'Set-Cookie': sessionCookie(req, token) });
     }
 
     if (route === '/api/auth/logout' && req.method === 'POST') {
       const token = parseCookies(req).sp_session;
       if (token && store.sessions[token]) { delete store.sessions[token]; saveStore(); }
-      return sendJSON(res, 200, { ok: true }, { 'Set-Cookie': 'sp_session=; HttpOnly; Path=/; SameSite=Lax; Max-Age=0' });
+      const proto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim();
+      const secure = (proto === 'https' || !!(req.socket && req.socket.encrypted)) ? '; Secure' : '';
+      return sendJSON(res, 200, { ok: true }, { 'Set-Cookie': `sp_session=; HttpOnly;${secure} Path=/; SameSite=Lax; Max-Age=0` });
     }
 
     if (route === '/api/me' && req.method === 'GET') {

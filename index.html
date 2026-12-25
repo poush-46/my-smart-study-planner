@@ -467,12 +467,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
       <span><span class="brand-name">My Smart Study Planner</span><br><span class="brand-sub">Bihar Board &bull; Class 10</span></span>
     </button>
     <nav class="main-nav" aria-label="Main navigation">
-      <button class="nav-btn active" data-nav="dashboard">Dashboard</button>
+      <button class="nav-btn active" data-nav="dashboard">Today</button>
+      <button class="nav-btn" data-nav="analytics">Progress</button>
       <button class="nav-btn" data-nav="chapters">Chapters</button>
-      <button class="nav-btn" data-nav="schedule">Study Plan</button>
-      <button class="nav-btn" data-nav="revision">Revision</button>
-      <button class="nav-btn" data-nav="analytics">Analytics</button>
-      <button class="nav-btn" data-nav="import">Import Checklist</button>
       <button class="nav-btn" data-nav="settings">Settings</button>
     </nav>
     <div class="hdr-right">
@@ -833,15 +830,27 @@ const WEIGHTAGE_MARKS={
  "Geography":[2.5,1.59,1.59,1.59,1.59,1.59,1.59,1.59,1.59,1.59,1.59,1.59],
  "Disaster Management":[1,1,1,1,1,1]
 };
+const OLD_ENGLISH_TITLE_SET=new Set([
+ "Real Numbers","Polynomials","Pair of Linear Equations in Two Variables","Quadratic Equations","Arithmetic Progressions","Triangles","Coordinate Geometry","Introduction to Trigonometry","Some Applications of Trigonometry","Circles","Constructions","Areas Related to Circles","Surface Areas and Volumes","Statistics","Probability",
+ "Reflection of Light","Refraction of Light","Human Eye and the Colourful World","Electricity","Magnetic Effects of Electric Current","Sources of Energy",
+ "Chemical Reactions and Equations","Acids, Bases and Salts","Metals and Non-metals","Carbon and Its Compounds","Periodic Classification of Elements","Our Environment",
+ "Life Processes","Respiration","Transportation","Excretion","Control and Coordination","Reproduction","Heredity and Evolution",
+ "Nationalism in Europe","Socialism and Communism","The Nationalist Movement in Indo-China","Nationalism in India","Economy and Livelihood","Urbanisation and Urban Life","Trade and Globalisation","Press and Cultural Nationalism",
+ "Power Sharing in a Democracy","Functioning of Power Sharing","Competition and Conflict in Democracy","Achievements of Democracy","Challenges to Democracy",
+ "History of Economics and Its Development","State and National Income","Money, Savings and Credit","Our Financial Institutions","Employment and Services","Globalisation","Consumer Awareness and Protection",
+ "Natural Disasters — An Introduction","Natural Disasters and Management: Flood and Drought","Natural Disasters and Management: Earthquake and Tsunami","Life-Saving Incident Management","Alternative Communication Systems During Disaster","Disaster and Coexistence"
+]);
 const TITLE_MAP={
- "Mathematics":["Real Numbers","Polynomials","Pair of Linear Equations in Two Variables","Quadratic Equations","Arithmetic Progressions","Triangles","Coordinate Geometry","Introduction to Trigonometry","Some Applications of Trigonometry","Circles","Constructions","Areas Related to Circles","Surface Areas and Volumes","Statistics","Probability"],
- "Physics":["Reflection of Light","Refraction of Light","Human Eye and the Colourful World","Electricity","Magnetic Effects of Electric Current","Sources of Energy"],
- "Chemistry":["Chemical Reactions and Equations","Acids, Bases and Salts","Metals and Non-metals","Carbon and Its Compounds","Periodic Classification of Elements","Our Environment"],
- "Biology":["Life Processes","Respiration","Transportation","Excretion","Control and Coordination","Reproduction","Heredity and Evolution","Our Environment"],
- "History":["Nationalism in Europe","Socialism and Communism","The Nationalist Movement in Indo-China","Nationalism in India","Economy and Livelihood","Urbanisation and Urban Life","Trade and Globalisation","Press and Cultural Nationalism"],
- "Political Science":["Power Sharing in a Democracy","Functioning of Power Sharing","Competition and Conflict in Democracy","Achievements of Democracy","Challenges to Democracy"],
- "Economics":["History of Economics and Its Development","State and National Income","Money, Savings and Credit","Our Financial Institutions","Employment and Services","Globalisation","Consumer Awareness and Protection"],
- "Disaster Management":["Natural Disasters \u2014 An Introduction","Natural Disasters and Management: Flood and Drought","Natural Disasters and Management: Earthquake and Tsunami","Life-Saving Incident Management","Alternative Communication Systems During Disaster","Disaster and Coexistence"]
+ "Mathematics":["वास्तविक संख्याएँ","बहुपद","दो चर वाले रैखिक समीकरण युग्म","द्विघात समीकरण","समांतर श्रेढ़ियाँ","त्रिभुज","निर्देशांक ज्यामिति","त्रिकोणमिति का परिचय","त्रिकोणमिति के कुछ अनुप्रयोग","वृत्त","रचनाएँ","वृत्तों से संबंधित क्षेत्रफल","पृष्ठीय क्षेत्रफल और आयतन","सांख्यिकी","प्रायिकता"],
+ "Physics":["प्रकाश का परावर्तन","प्रकाश का अपवर्तन","मानव नेत्र तथा रंगबिरंगा संसार","विद्युत धारा","विद्युत धारा के चुंबकीय प्रभाव","ऊर्जा के स्रोत"],
+ "Chemistry":["रासायनिक अभिक्रियाएँ एवं समीकरण","अम्ल, क्षारक एवं लवण","धातु एवं अधातु","कार्बन एवं उसके यौगिक","तत्वों का आवर्त वर्गीकरण","हमारा पर्यावरण"],
+ "Biology":["जैव प्रक्रम","श्वसन","परिवहन","उत्सर्जन","नियंत्रण एवं समन्वय","जनन","आनुवंशिकता एवं जैव विकास","हमारा पर्यावरण"],
+ "History":["यूरोप में राष्ट्रवाद","समाजवाद एवं साम्यवाद","हिंद-चीन में राष्ट्रवादी आंदोलन","भारत में राष्ट्रवाद","अर्थव्यवस्था और आजीविका","शहरीकरण एवं शहरी जीवन","व्यापार और भूमंडलीकरण","प्रेस, संस्कृति एवं राष्ट्रवाद"],
+ "Political Science":["लोकतंत्र में सत्ता की साझेदारी","सत्ता में साझेदारी की कार्यप्रणाली","लोकतंत्र में प्रतिस्पर्धा एवं संघर्ष","लोकतंत्र की उपलब्धियाँ","लोकतंत्र की चुनौतियाँ"],
+ "Economics":["अर्थव्यवस्था एवं इसके विकास का इतिहास","राज्य एवं राष्ट्र की आय","मुद्रा, बचत एवं साख","हमारी वित्तीय संस्थाएँ","रोजगार एवं सेवाएँ","वैश्वीकरण","उपभोक्ता जागरण एवं संरक्षण"],
+ "Geography":["भारत: संसाधन एवं उपयोग (प्राकृतिक संसाधन)","कृषि","निर्माण उद्योग","परिवहन, संचार एवं व्यापार","बिहार: कृषि एवं वन संसाधन","मानचित्र अध्ययन (उच्चावच निरूपण)","प्राकृतिक संसाधन (भूमि एवं मृदा)","जल संसाधन","वन एवं वन्य प्राणी संसाधन","खनिज संसाधन","शक्ति (ऊर्जा) संसाधन","बिहार: खनिज एवं ऊर्जा संसाधन"],
+ "Sanskrit":["मङ्गलम्","पाटलिपुत्रवैभवम्","अलसकथा","संस्कृतसाहित्ये लेखिकाः","भारतमहिमा","भारतीयसंस्काराः","नीतिश्लोकाः","कर्मवीरकथा","स्वामी दयानन्दः","मन्दाकिनीवर्णनम्","व्याघ्रपथिककथा","कर्णस्य दानवीरता","विश्वशान्तिः","शास्त्रकाराः"],
+ "Disaster Management":["प्राकृतिक आपदा: एक परिचय","प्राकृतिक आपदा एवं प्रबंधन: बाढ़ और सुखाड़","प्राकृतिक आपदा एवं प्रबंधन: भूकंप एवं सुनामी","जीवन रक्षक आकस्मिक प्रबंधन","आपदा काल में वैकल्पिक संचार व्यवस्था","आपदा और सह-अस्तित्व"]
 };
 function weightMarksOf(ch){
  if(!ch)return 0;
@@ -872,9 +881,9 @@ function applyWeightageAndTitles(list){
  list.forEach(ch=>{
    const wm=weightMarksOf(ch);
    if(wm&&Math.abs((+ch.weightMarks||0)-wm)>0.001){ch.weightMarks=wm;changed=true;}
-   if(!ch.title||/^Chapter \d+$/.test(String(ch.title))){
+   if(!ch.title||/^Chapter \d+$/.test(String(ch.title))||OLD_ENGLISH_TITLE_SET.has(String(ch.title))){
      const t=(TITLE_MAP[ch.subject]||[])[(+ch.number||0)-1];
-     if(t){ch.title=t;if(ch.titleFlag!=="confirmed")ch.titleFlag="to-confirm";changed=true;}
+     if(t&&ch.title!==t){ch.title=t;if(ch.titleFlag!=="confirmed")ch.titleFlag="to-confirm";changed=true;}
    }
  });
  if(!list.some(c=>c.subject==="Disaster Management")){
@@ -883,6 +892,7 @@ function applyWeightageAndTitles(list){
      changed=true;
    });
  }
+ try{if(typeof S!=="undefined"&&Array.isArray(S.missions)){S.missions.forEach(m=>{const c=list.find(x=>x.id===m.chapterId);if(c&&c.title&&m.title!==c.title){m.title=c.title;changed=true;}});}}catch(e){}
  return changed;
 }
 /* ============================================================
@@ -928,7 +938,7 @@ function seedChapterDatabase(){
  add("Political Science","",null,5,[1],{estimatedMin:90});
  add("Economics","",null,7,[],{estimatedMin:90});
  add("Geography","",null,12,[],{estimatedMin:90,notesByNumber:{1:"First division प्राकृतिक संसाधन (Natural Resources) is partially completed. Record which parts are done and update the progress % for this chapter."}});
- add("Sanskrit","Piyusham Bhag-2",null,14,[1,2,3],{estimatedMin:60,weightMarks:7.14});
+ add("Sanskrit","पीयूषम् भाग-२",null,14,[1,2,3],{estimatedMin:60,weightMarks:7.14});
  add("Hindi","गोधूलि भाग-2 — गद्य खंड",HINDI_GADYA,12,[],{estimatedMin:60,weightMarks:1.67});
  add("Hindi","गोधूलि भाग-2 — काव्य खंड",HINDI_KAVYA,12,[],{estimatedMin:60,weightMarks:1.67});
  add("Hindi","वर्णिका भाग-2",HINDI_VARNIKA,5,[],{estimatedMin:60,weightMarks:2});
@@ -2234,6 +2244,7 @@ function finishNewChapterMission(m,opts){
      if(p>0&&ch.status==="Not Started")ch.status="In Progress";
    }
  }
+ if(typeof advanceToNextSubject==="function")advanceToNextSubject(m);
  save();refreshFuturePlans();renderAll();
  return {actualMin:actual,chapterFinished:!!opts.chapterFinished,progressPct:ch?(+ch.progress||0):0};
 }
@@ -2245,6 +2256,7 @@ function finishRevisionMission(m,actualMin){
    if(actualMin>0)logStudyOnChapter(ch,actualMin);
    recordRevision(ch,t);
  }
+ if(typeof advanceToNextSubject==="function")advanceToNextSubject(m);
  save();refreshFuturePlans();renderAll();
  return {actualMin:actualMin};
 }
@@ -3804,6 +3816,19 @@ function checkSmartTimerFeasibility(){
  return {daysLeft,remCount:remCh.length,remHours:remMin/60,neededPerDay:(remMin/60)/daysLeft,capPerDay:dailyCapMin/60,fits:(remMin/daysLeft)<=dailyCapMin};
 }
 
+function advanceToNextSubject(completedMission){
+ const t=todayISO();
+ const todays=missionsForDate(t).slice().sort((a,b)=>(a.slotMin||9999)-(b.slotMin||9999));
+ const prevSubj=completedMission?completedMission.subject:"";
+ const nextM=todays.find(x=>x.status!=="done"&&x.subject!==prevSubj)||todays.find(x=>x.status!=="done")||null;
+ if(nextM){
+  S.smartTimer=null;
+  ensureSmartTimer(nextM);
+  toast("Next subject ready on dashboard: <b>"+esc(nextM.subject)+" &middot; Ch "+esc(nextM.chapterNumber)+"</b>","ok");
+ }else{
+  S.smartTimer=null;
+ }
+}
 function startSmartTickLoop(){
  if(smartTickInt)clearInterval(smartTickInt);
  smartTickInt=setInterval(()=>{

@@ -3247,6 +3247,7 @@ function applyCloudState(state){
  if(!merged.activityDates||typeof merged.activityDates!=="object")merged.activityDates={};
  if(!merged.dayPlans||typeof merged.dayPlans!=="object")merged.dayPlans={};
  if(!merged.meta||typeof merged.meta!=="object")merged.meta={updatedAt:""};
+ try{applyWeightageAndTitles(merged.chapters);}catch(e){}
  S=merged;saveNow();
 }
 function askCloudChoice(cloudState){
@@ -3768,11 +3769,10 @@ function smartFinishTask(missionId,isEarly){
  const tm=ensureSmartTimer(m);
  const elSec=smartElapsedSec(tm);
  const actualMin=Math.max(isEarly?1:Math.round(tm.totalSec/60),Math.round(elSec/60));
- tm.elapsedSec=elSec;tm.startedAtMs=null;tm.pauseStartMs=null;tm.status="done";
+ const wasRunning=tm.status==="running";
+ tm.elapsedSec=elSec;tm.startedAtMs=null;tm.pauseStartMs=null;if(wasRunning)tm.status="paused";
  save();
- if(!isEarly)gentleChime();
- renderToday();
- // Open existing "Chapter finished?" confirmation modal with prefilled real minutes!
+ if(!isEarly&&wasRunning)gentleChime();
  openTaskTickModal(m.id);
  setTimeout(()=>{
   const fi=$("finActual");if(fi)fi.value=actualMin;
@@ -3816,24 +3816,69 @@ function checkSmartTimerFeasibility(){
  return {daysLeft,remCount:remCh.length,remHours:remMin/60,neededPerDay:(remMin/60)/daysLeft,capPerDay:dailyCapMin/60,fits:(remMin/daysLeft)<=dailyCapMin};
 }
 
-function advanceToNextSubject(completedMission){
+function getNextRecommendedMission(excludeMission){
  const t=todayISO();
- const todays=missionsForDate(t).slice().sort((a,b)=>(a.slotMin||9999)-(b.slotMin||9999));
- const prevSubj=completedMission?completedMission.subject:"";
- const nextM=todays.find(x=>x.status!=="done"&&x.subject!==prevSubj)||todays.find(x=>x.status!=="done")||null;
+ const todays=missionsForDate(t).slice().sort((a,b)=>(a.startMin??a.slotMin??9999)-(b.startMin??b.slotMin??9999));
+ const prevSubj=excludeMission?excludeMission.subject:"";
+ const excludeId=excludeMission?excludeMission.id:"";
+ return todays.find(x=>x.status!=="done"&&x.id!==excludeId&&x.subject!==prevSubj)
+  ||todays.find(x=>x.status!=="done"&&x.id!==excludeId)
+  ||null;
+}
+
+function advanceToNextSubject(completedMission){
+ const nextM=getNextRecommendedMission(completedMission);
  if(nextM){
   S.smartTimer=null;
   ensureSmartTimer(nextM);
-  toast("Next subject ready on dashboard: <b>"+esc(nextM.subject)+" &middot; Ch "+esc(nextM.chapterNumber)+"</b>","ok");
+  S._lastReferred={subject:nextM.subject,chapterNumber:nextM.chapterNumber,title:nextM.title,startMin:nextM.startMin};
+  toast("Next subject referred: <b>"+esc(nextM.subject)+" &middot; Ch "+esc(nextM.chapterNumber)+"</b> ("+minutesToClock(nextM.startMin)+")","ok");
  }else{
   S.smartTimer=null;
+  S._lastReferred=null;
  }
 }
+
+function setMissionUserTime(missionId,newStartMin){
+ const t=todayISO();
+ const todays=missionsForDate(t);
+ const m=todays.find(x=>x.id===missionId);
+ if(!m||m.status==="done")return;
+ const dur=clamp(+m.estMin||60,15,300);
+ const prevStart=m.startMin;
+ m.startMin=newStartMin;
+ m.endMin=newStartMin+dur;
+ m.slotMin=newStartMin;
+ m.userChosenTime=true;
+ m._autoStartedForSlot=null;
+
+ // Gently swap/shift any non-user-chosen block that overlaps this chosen slot
+ todays.forEach(other=>{
+  if(other.id===m.id||other.status==="done"||other.userChosenTime)return;
+  const oStart=other.startMin??0,oEnd=other.endMin??(oStart+(+other.estMin||60));
+  if(oStart<m.endMin&&oEnd>m.startMin){
+   const oDur=clamp(+other.estMin||60,15,300);
+   const fallbackStart=(prevStart!=null)?prevStart:m.endMin;
+   other.startMin=fallbackStart;
+   other.endMin=fallbackStart+oDur;
+   other.slotMin=fallbackStart;
+  }
+ });
+
+ const dp=dayPlanFor(t);
+ dp.moved=dp.moved||[];
+ dp.moved.unshift("You chose "+minutesToClock(newStartMin)+" for "+m.subject+" — timer will auto-start at "+minutesToClock(newStartMin)+".");
+ dp.moved=dp.moved.slice(0,6);
+ save();
+ renderToday();
+ toast("<b>"+esc(m.subject)+"</b> moved to <b>"+minutesToClock(newStartMin)+"</b>. Timer will auto-start then!","ok");
+}
+
 function startSmartTickLoop(){
  if(smartTickInt)clearInterval(smartTickInt);
  smartTickInt=setInterval(()=>{
-  const tm=S.smartTimer;if(!tm)return;
-  if(tm.status==="running"){
+  const tm=S.smartTimer;
+  if(tm&&tm.status==="running"){
    const rem=smartRemainingSec(tm);
    const dg=$("smartRingDigits"),rf=$("smartRingFg");
    if(dg)dg.textContent=stFormatHMS(rem);
@@ -3850,52 +3895,68 @@ function startSmartTickLoop(){
     const m=missionsForDate(todayISO()).find(x=>x.id===tm.missionId);
     if(m&&m.status!=="done"){smartFinishTask(m.id,false);}
    }
-  }else if(tm.status==="paused"&&tm.pauseStartMs){
+  }else if(tm&&tm.status==="paused"&&tm.pauseStartMs){
    const pe=$("smartPausedFor");
    if(pe)pe.textContent="Paused "+stFormatHMS(Math.floor((Date.now()-tm.pauseStartMs)/1000));
+  }
+
+  // Auto-start timer when the real clock reaches a pending block's user-chosen / scheduled time!
+  if(S.settings.autoStartAtSlot!==false&&(!tm||tm.status!=="running")){
+   const now=new Date(),nowMin=now.getHours()*60+now.getMinutes();
+   const t=todayISO();
+   const todays=missionsForDate(t).slice().sort((a,b)=>(a.startMin??9999)-(b.startMin??9999));
+   const due=todays.find(m=>m.status!=="done"&&m.startMin!=null&&nowMin>=m.startMin&&nowMin<(m.endMin||(m.startMin+(+m.estMin||60)))&&m._autoStartedForSlot!==m.startMin);
+   if(due&&(!tm||tm.status!=="paused"||tm.missionId!==due.id)){
+    due._autoStartedForSlot=due.startMin;
+    smartStartOrResume(due.id);
+    toast("&#9200; Scheduled time ("+minutesToClock(due.startMin)+") — auto-started <b>"+esc(due.subject)+"</b>!","ok");
+   }
   }
  },1000);
 }
 
-// Wrap renderToday so the Today view shows our Friendly Timer Ring, Owl Buddy, Pause Reasons, Shifted Times & Subject Icons!
+// Wrap renderToday so Today view shows Friendly Timer Ring, Owl Buddy, Next-Subject Referral, User Time-Slot Picker & Auto-Start!
 const _origRenderToday=renderToday;
 renderToday=function(){
  _origRenderToday();
  const t=todayISO(),dp=dayPlanFor(t),shiftMin=+dp.pauseShiftMin||0;
  const brandIcon=$("brandOwlIcon");if(brandIcon)brandIcon.innerHTML=owlBuddySVG("idle",34);
- const todays=missionsForDate(t).slice().sort((a,b)=>(a.slotMin||9999)-(b.slotMin||9999));
+ const todays=missionsForDate(t).slice().sort((a,b)=>(a.startMin??a.slotMin??9999)-(b.startMin??b.slotMin??9999));
  const plan=ensureTodayPlan();
  const bedLimit=plan.bedMin||1200;
 
- // Choose active smart mission (or first undone mission)
+ // Choose active smart mission (never stay stuck on an already-done mission)
  let activeM=null;
  if(S.smartTimer&&S.smartTimer.dateISO===t){activeM=todays.find(m=>m.id===S.smartTimer.missionId&&m.status!=="done")||null;}
  if(!activeM)activeM=todays.find(m=>m.status!=="done")||null;
+
+ const nextRef=activeM?getNextRecommendedMission(activeM):null;
 
  const cc=$("currentTaskCard");
  if(cc){
   if(!activeM){
    const allDone=todays.length>0;
-   cc.innerHTML='<div class="smart-hero '+(allDone?"is-done":"")+'"><div class="smart-hero-grid"><div class="ring-btn" style="cursor:default"><div class="owl-wrap">'+owlBuddySVG(allDone?"dancing":isNapNow()?"sleeping":"idle",108)+'</div></div><div class="smart-info"><div class="smart-title">'+(allDone?"All of today’s study blocks are done!":"No study plan for today yet")+'</div><p class="smart-meta">'+(allDone?"Amazing work! Take a calm rest — tomorrow builds itself from your real progress.":"Set your wake-up and bedtime above to build today’s study blocks.")+'</p></div></div></div>';
+   cc.innerHTML='<div class="smart-hero '+(allDone?"is-done":"")+'"><div class="smart-hero-grid"><div class="ring-btn" style="cursor:default"><div class="owl-wrap">'+owlBuddySVG(allDone?"dancing":isNapNow()?"sleeping":"idle",108)+'</div></div><div class="smart-info"><div class="smart-title">'+(allDone?"All of today’s study blocks are done!":"No study plan for today yet")+'</div><p class="smart-meta">'+(allDone?"Amazing work! Every subject for today is finished. Tomorrow’s plan builds itself.":"Set your wake-up and bedtime above to build today’s study blocks.")+'</p></div></div></div>';
   }else{
    const tm=ensureSmartTimer(activeM);
    const rem=smartRemainingSec(tm);
    const ratio=tm.totalSec>0?clamp(rem/tm.totalSec,0,1):0;
    const offset=SMART_RING_C*(1-ratio);
-   const mood=tm.status==="running"?"reading":tm.status==="paused"?"drinking":tm.status==="done"?"dancing":(isNapNow()?"sleeping":"idle");
-   const stateTxt=tm.status==="running"?"Studying — tap ring to pause":tm.status==="paused"?"Paused — sipping water":tm.status==="done"?"Session complete!":"Tap ring or Start";
+   const mood=tm.status==="running"?"reading":tm.status==="paused"?"drinking":(isNapNow()?"sleeping":"idle");
+   const stateTxt=tm.status==="running"?"Studying — tap ring to pause":tm.status==="paused"?"Paused — sipping water":"Tap ring or Start";
    const pElapsed=tm.status==="paused"&&tm.pauseStartMs?Math.floor((Date.now()-tm.pauseStartMs)/1000):0;
    const totalMin=Math.round((+tm.totalSec||0)/60);
 
    cc.innerHTML=
-    '<div class="smart-hero '+(tm.status==="paused"?"is-paused":tm.status==="done"?"is-done":"")+'">'+
+    '<div class="smart-hero '+(tm.status==="paused"?"is-paused":"")+'">'+
      '<div class="smart-hero-grid">'+
       '<button type="button" class="ring-btn" id="smartRingBtn" aria-label="Toggle study timer">'+
        '<svg class="ring-svg" viewBox="0 0 240 240" aria-hidden="true"><circle class="ring-bg" cx="120" cy="120" r="102"/><circle class="ring-fg" id="smartRingFg" cx="120" cy="120" r="102" stroke-dasharray="'+SMART_RING_C.toFixed(2)+'" stroke-dashoffset="'+offset.toFixed(2)+'"/></svg>'+
        '<div class="ring-inner"><div class="owl-wrap">'+owlBuddySVG(mood,88)+'</div><div class="ring-digits" id="smartRingDigits">'+stFormatHMS(rem)+'</div><div class="ring-state">'+stateTxt+'</div></div>'+
       '</button>'+
       '<div class="smart-info">'+
-       '<div class="smart-head">'+subjectStickerSVG(activeM.subject,46)+'<div><div class="mini" style="font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em">'+(activeM.kind==="Revision"?("Revision · "+esc(activeM.revisionLabel||"")):"Smart Duration Timer")+' · '+fmtDuration(totalMin)+'</div><div class="smart-title">'+esc(activeM.subject)+' · Ch '+esc(activeM.chapterNumber)+' — '+esc(activeM.title||"")+'</div><div class="smart-meta">Only real study time counts'+(shiftMin>0?(" · shifted +"+fmtDuration(shiftMin)+" from pauses"):"")+'</div></div></div>'+
+       '<div class="smart-head">'+subjectStickerSVG(activeM.subject,46)+'<div><div class="mini" style="font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em">'+(activeM.kind==="Revision"?("Revision · "+esc(activeM.revisionLabel||"")):"Smart Duration Timer")+' · '+fmtDuration(totalMin)+(activeM.startMin!=null?(" · "+minutesToClock(activeM.startMin)):"")+'</div><div class="smart-title">'+esc(activeM.subject)+' · Ch '+esc(activeM.chapterNumber)+' — '+esc(activeM.title||"")+'</div><div class="smart-meta">Only real study time counts'+(shiftMin>0?(" · shifted +"+fmtDuration(shiftMin)+" from pauses"):"")+'</div></div></div>'+
+       (nextRef?'<div class="info-banner" style="padding:8px 12px;font-size:12.5px"><b>Next subject after Finish:</b> '+esc(nextRef.subject)+' &middot; Ch '+esc(nextRef.chapterNumber)+' &mdash; '+esc(nextRef.title||"")+' ('+(nextRef.startMin!=null?minutesToClock(nextRef.startMin):"flexible")+')</div>':"")+
        (totalMin>50?'<div class="break-tip-bar"><span>&#128167;</span><span>Long session: take a gentle 10-minute break after every 50 minutes.</span></div>':"")+
        (tm.status==="paused"?('<div class="pause-chip-bar"><b style="font-size:12.5px">Why paused?</b>'+["Toilet","Bath","Phone call","Meal","Other"].map(r=>'<button type="button" class="btn small '+(tm.pauseReason===r?"warm-btn":"soft-btn")+'" data-st-reason="'+r+'">'+r+'</button>').join("")+'<span class="mini" id="smartPausedFor" style="margin-left:auto;font-weight:800">Paused '+stFormatHMS(pElapsed)+'</span></div>'):"")+
        '<div class="smart-btn-grid">'+
@@ -3920,47 +3981,64 @@ renderToday=function(){
    if(eb)eb.onclick=()=>smartFinishTask(activeM.id,true);
    if(p15)p15.onclick=()=>{tm.totalSec+=900;activeM.estMin=(+activeM.estMin||60)+15;save();renderToday();toast("+15 minutes added to this session.","ok");};
    if(fpb)fpb.onclick=openForgotPauseModal;
-   $("[data-st-reason]",cc).forEach(b=>{b.onclick=()=>{tm.pauseReason=b.dataset.stReason;save();renderToday();};});
+   $$("[data-st-reason]",cc).forEach(b=>{b.onclick=()=>{tm.pauseReason=b.dataset.stReason;save();renderToday();};});
   }
  }
 
- // What moved & honest fit check banner
+ // What moved, auto-start toggle & honest fit check banner
  const mb=$("movedBanner");
  if(mb){
   const parts=[];
   const feas=checkSmartTimerFeasibility();
   if(feas.remCount>0&&!feas.fits){
-   parts.push('<div class="warn-banner mt"><b>Calm check for '+esc(fmtDate(S.settings.syllabusDeadline||"2027-02-12"))+':</b> Your '+feas.remCount+' remaining chapters need ~<b>'+feas.neededPerDay.toFixed(1)+'h/day</b>, while your current window holds ~<b>'+feas.capPerDay.toFixed(1)+'h/day</b>. You can adjust chapter Easy/Normal times or add a short evening block.</div>');
+   parts.push('<div class="warn-banner mt"><b>Calm check for '+esc(fmtDate(S.settings.syllabusDeadline||"2027-02-12"))+':</b> Your '+feas.remCount+' remaining chapters need ~<b>'+feas.neededPerDay.toFixed(1)+'h/day</b>, while your current window holds ~<b>'+feas.capPerDay.toFixed(1)+'h/day</b>.</div>');
   }
+  const autoOn=S.settings.autoStartAtSlot!==false;
+  parts.push('<div class="info-banner mt" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px"><span><b>Pick your own time for any subject below:</b> the site suggests today’s subjects, and you choose when to study each one (Morning / Afternoon / Evening / exact time).</span><label class="check-row" style="min-height:36px"><input type="checkbox" id="autoStartSlotToggle" '+(autoOn?"checked":"")+'> Auto-start timer at chosen time</label></div>');
   if((dp.moved&&dp.moved.length)||shiftMin>0){
    parts.push('<div class="moved-box"><div class="spread"><b>&#128260; What moved today</b><button type="button" class="btn small soft-btn" id="clearMovedBtn">Got it</button></div><ul>'+(dp.moved||[]).map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></div>');
   }
   mb.innerHTML=parts.join("");
   const cmb=$("clearMovedBtn");if(cmb)cmb.onclick=()=>{dp.moved=[];save();renderToday();};
+  const ast=$("autoStartSlotToggle");if(ast)ast.onchange=()=>{S.settings.autoStartAtSlot=ast.checked;save();toast(ast.checked?"Timer will auto-start at your chosen slot times.":"Auto-start paused — tap Start whenever ready.","ok");};
  }
 
- // Upgrade Today's timeline rows with Subject Cartoon Icons, Shifted Clock Times & Focus Timer button!
+ // Upgrade Today's timeline rows with User Time-Slot Selector, Subject Cartoon Icons & Focus button!
  const dtl=$("dayTimeline");
  if(dtl&&todays.length){
   dtl.innerHTML=todays.map(m=>{
    const done=m.status==="done";
    const isRev=m.kind==="Revision";
    const isAct=activeM&&m.id===activeM.id&&!done;
-   const sMin=(+m.startMin||0)+(done?0:shiftMin);
-   const eMin=(+m.endMin||0)+(done?0:shiftMin);
+   const sMin=(+m.startMin||0)+(done||m.userChosenTime?0:shiftMin);
+   const eMin=(+m.endMin||0)+(done||m.userChosenTime?0:shiftMin);
    const overflow=!done&&eMin>bedLimit;
+   const hhmm=pad(Math.floor((sMin%1440)/60))+":"+pad(sMin%60);
+   const slotTag=sMin<720?"Morning":sMin<1020?"Afternoon":sMin<1200?"Evening":"Night";
    return '<div class="tl-item '+(done?"tl-done":isAct?"tl-active-smart":overflow?"tl-missed":"")+'">'+
-    '<div class="tl-time">'+minutesToClock(sMin)+' &ndash; '+minutesToClock(eMin)+(shiftMin>0&&!done?'<small>shifted +'+fmtDuration(shiftMin)+'</small>':(overflow?'<small>past bedtime &rarr; carry tomorrow</small>':""))+'</div>'+
+    '<div class="tl-time">'+minutesToClock(sMin)+' &ndash; '+minutesToClock(eMin)+'<small>'+slotTag+(m.userChosenTime?" (your choice)":"")+'</small></div>'+
     '<span class="tl-subj-icon">'+subjectStickerSVG(m.subject,36)+'</span>'+
     '<div><div class="tl-title">'+esc(m.subject)+' &middot; Ch '+esc(m.chapterNumber)+' &mdash; '+esc(m.title||"")+'</div>'+
-    '<div class="tl-sub"><span class="badge '+(isRev?"":"done")+'">'+(isRev?("Revision &middot; "+esc(m.revisionLabel||"")):"New chapter")+'</span> '+fmtDuration(+m.estMin||60)+(overflow?' <span class="badge miss-badge">Move to tomorrow (sleep safe)</span>':"")+'</div></div>'+
+    '<div class="tl-sub"><span class="badge '+(isRev?"":"done")+'">'+(isRev?("Revision &middot; "+esc(m.revisionLabel||"")):"New chapter")+'</span> '+fmtDuration(+m.estMin||60)+(overflow?' <span class="badge miss-badge">Past bedtime &rarr; tomorrow</span>':"")+'</div>'+
+    (!done?('<div class="flex mt" style="gap:6px;margin-top:7px"><select data-st-slot="'+esc(m.id)+'" aria-label="Choose time of day" style="width:auto;min-height:34px;padding:3px 8px;font-size:12px"><option value="">Quick slot...</option><option value="360"'+(sMin>=240&&sMin<720?" selected":"")+'>&#127749; Morning (6:00 AM)</option><option value="840"'+(sMin>=720&&sMin<1020?" selected":"")+'>&#9728;&#65039; Afternoon (2:00 PM)</option><option value="1050"'+(sMin>=1020&&sMin<1200?" selected":"")+'>&#127750; Evening (5:30 PM)</option><option value="1200"'+(sMin>=1200?" selected":"")+'>&#127769; Night (8:00 PM)</option></select><input type="time" data-st-time="'+esc(m.id)+'" value="'+hhmm+'" aria-label="Exact start time" style="width:auto;min-height:34px;padding:3px 8px;font-size:12px"></div>'):"")+
+    '</div>'+
     '<div class="flex" style="gap:6px;justify-content:flex-end">'+(!done?'<button type="button" class="btn small soft-btn" data-st-focus="'+esc(m.id)+'">'+(isAct&&S.smartTimer&&S.smartTimer.status==="running"?"Pause":"Focus")+'</button>':"")+'<label class="check-row"><input type="checkbox" data-smart-toggle="'+esc(m.id)+'"'+(done?" checked":"")+'> Done</label></div></div>';
   }).join("");
-  $("[data-st-focus]",dtl).forEach(b=>{
+
+  $$("[data-st-focus]",dtl).forEach(b=>{
    b.onclick=()=>{
     const id=b.dataset.stFocus;
     if(S.smartTimer&&S.smartTimer.missionId===id&&S.smartTimer.status==="running")smartPause(true);
     else{smartStartOrResume(id);window.scrollTo({top:0,behavior:S.settings.reducedMotion?"auto":"smooth"});}
+   };
+  });
+  $$("[data-st-slot]",dtl).forEach(sel=>{
+   sel.onchange=()=>{if(sel.value)setMissionUserTime(sel.dataset.stSlot,parseInt(sel.value,10));};
+  });
+  $$("[data-st-time]",dtl).forEach(inp=>{
+   inp.onchange=()=>{
+    const mins=clockToMinutes(inp.value);
+    if(mins!=null)setMissionUserTime(inp.dataset.stTime,mins);
    };
   });
  }
